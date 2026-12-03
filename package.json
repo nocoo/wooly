@@ -46,7 +46,7 @@
     "@fontsource-variable/inter": "5.3.0",
     "@nocoo/basalt": "^3.6.3",
     "clsx": "^2.1.1",
-    "jose": "6.2.18",
+    "jose": "6.2.19",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.3",
