@@ -11,7 +11,8 @@
     "picomatch": "4.0.7",
     "rollup": "4.59.0",
     "source-map-js": "1.2.2",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "ws": "8.23.0"
   },
   "version": "1.0.9",
   "type": "module",
