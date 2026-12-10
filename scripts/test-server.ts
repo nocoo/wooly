@@ -1,44 +1,109 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { spawn, spawnSync } from "node:child_process";
+import cloudflareConfig, { TEST_D1_ID } from "../cloudflare.config.ts";
 
-const config = JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
-const testConfig = config.env.test;
+interface D1RawResponseItem {
+  results?: {
+    rows?: unknown[][];
+  };
+}
+
+const testConfig =
+  typeof cloudflareConfig === "function"
+    ? await cloudflareConfig({ mode: "test", isPreview: false })
+    : cloudflareConfig;
+const testWorker = testConfig.worker;
+const testEnv = testWorker?.env as
+  | {
+      ENVIRONMENT?: { value?: string };
+      DB?: { id?: string };
+    }
+  | undefined;
+
 if (
-  testConfig.vars.ENVIRONMENT !== "test" ||
-  testConfig.routes.length ||
-  testConfig.d1_databases[0].database_id !== "test-wooly"
+  testEnv?.ENVIRONMENT?.value !== "test" ||
+  (testWorker?.domains && testWorker.domains.length > 0) ||
+  testEnv?.DB?.id !== TEST_D1_ID
 ) {
   throw new Error("Browser tests require isolated local bindings");
 }
+
 const state = mkdtempSync(join(tmpdir(), "wooly-browser-"));
 const marker = crypto.randomUUID();
-writeFileSync(
-  join(state, "marker.sql"),
-  `CREATE TABLE _test_marker (id TEXT NOT NULL); INSERT INTO _test_marker VALUES ('${marker}');`,
-);
-const env = { ...process.env, CLOUDFLARE_ENV: "test", WOOLY_TEST_STATE: state };
-function database(...args: string[]) {
-  const result = spawnSync(
-    "bun",
-    ["x", "wrangler", "d1", ...args, "--local", "--env", "test", "--persist-to", state],
-    { env, encoding: "utf8" },
-  );
+const env = { ...process.env, CI: "1", WOOLY_TEST_STATE: state };
+
+function runCf(args: string[]): string {
+  const result = spawnSync("bun", ["x", "cf", ...args], {
+    env,
+    encoding: "utf8",
+    input: "",
+  });
+  if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   return result.stdout;
 }
+
 try {
-  database("migrations", "apply", "DB");
-  database("execute", "DB", "--file", join(state, "marker.sql"));
+  runCf([
+    "d1",
+    "migrations",
+    "apply",
+    TEST_D1_ID,
+    "--local",
+    "--persist-to",
+    state,
+    "--dir",
+    "worker/migrations",
+  ]);
+  runCf([
+    "-q",
+    "d1",
+    "raw",
+    TEST_D1_ID,
+    "--local",
+    "--persist-to",
+    state,
+    "--sql",
+    `CREATE TABLE _test_marker (id TEXT NOT NULL); INSERT INTO _test_marker VALUES ('${marker}');`,
+  ]);
   const result = JSON.parse(
-    database("execute", "DB", "--command", "SELECT id FROM _test_marker", "--json"),
+    runCf([
+      "-q",
+      "d1",
+      "raw",
+      TEST_D1_ID,
+      "--local",
+      "--persist-to",
+      state,
+      "--sql",
+      "SELECT id FROM _test_marker",
+    ]),
+  ) as D1RawResponseItem[];
+  if (result[0]?.results?.rows?.[0]?.[0] !== marker) {
+    throw new Error("Test database marker mismatch");
+  }
+  const child = spawn(
+    "bun",
+    [
+      "x",
+      "cf",
+      "dev",
+      "--mode",
+      "test",
+      "--",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "27014",
+      "--strictPort",
+    ],
+    {
+      env,
+      stdio: "inherit",
+    },
   );
-  if (result[0]?.results[0]?.id !== marker) throw new Error("Test database marker mismatch");
-  const child = spawn("bun", ["x", "vite", "--host", "127.0.0.1", "--port", "27014"], {
-    env,
-    stdio: "inherit",
-  });
   const stop = () => child.kill("SIGTERM");
   process.on("SIGTERM", stop);
   process.on("SIGINT", stop);

@@ -5,8 +5,8 @@ Docs: [README](README.md) · [Dev](docs/08-development.md) · [Notes](docs/10-ma
 
 ## Commands & Pitfalls
 
-- Dev: `db:migrate` before `bun run dev` (`wooly.dev.hexly.ai`, `:7014`); local D1/`developer@example.test` in `wrangler.jsonc`.
-- Gates: `typecheck` runs `wrangler types` + tsc; `test:worker` covers `worker/src`; `test:api`/`test:e2e:bdd` hit built Worker.
+- Dev: `db:migrate` (`cf d1 migrations apply <LOCAL_D1_UUID> --local --dir worker/migrations`) before `bun run dev` (`cf dev --mode local`, `wooly.dev.hexly.ai`, `:7014`); local D1/`developer@example.test` in `cloudflare.config.ts`.
+- Gates: `typecheck` runs `cf workers types` (`.cloudflare/types/index.d.ts`) + tsc; `build` runs `cf build` (`.cloudflare/output`); `deploy:check` runs `cf deploy --prebuilt --dry-run`; `test:worker` covers `worker/src`; `test:api`/`test:e2e:bdd` hit built Worker.
 - Hooks (`prepare`): need `gitleaks`/`osv-scanner`; pre-push ref-targeting, push-ref `G1`, `L4` are `planned`.
 
 ## Invariants
@@ -30,6 +30,6 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 ## Resources & Isolation
 
-- Dev: `:7014`, `.wrangler/state` (daily local D1; never launch a second server).
+- Dev: `:7014`, `.cloudflare/state` (daily local D1; never launch a second server).
 - L3/L4: ephemeral (`_test_marker`) / `:27014` (`WOOLY_TEST_STATE`); isolated Miniflare, reuse disabled.
 - Prod: `https://wooly.hexly.ai` (`wooly-web`, `wooly-db`); read-only unless deploy/migration authorized.

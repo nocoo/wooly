@@ -57,7 +57,7 @@ bun run db:migrate
 bun run dev
 ```
 
-Open `http://127.0.0.1:7014`. Local identity requires an explicit local/test environment and a trusted local host. `wrangler.jsonc` already supplies `developer@example.test`; local development needs no OAuth or production credentials. Production sign-in is handled by Cloudflare Access and verified again by the Worker.
+Open `http://127.0.0.1:7014`. Local identity requires an explicit local/test environment and a trusted local host. `cloudflare.config.ts` already supplies `developer@example.test`; local development needs no OAuth or production credentials. Production sign-in is handled by Cloudflare Access and verified again by the Worker.
 
 ```text
 src/pages/           React Router pages
@@ -85,14 +85,14 @@ Production deploys one Cloudflare Worker containing static assets and APIs, with
 
 ## Stack
 
-| Area                  | Implementation                                     |
-| --------------------- | -------------------------------------------------- |
-| Web interface         | Vite, React Router, React, Tailwind CSS and Basalt |
-| Charts                | Recharts                                           |
-| Sign-in               | Cloudflare Access and jose JWT verification        |
-| Data service          | Cloudflare Worker, D1 and Valibot                  |
-| Development and tests | Bun, TypeScript, Vitest, Miniflare and Playwright  |
-| Deployment            | GitHub Actions, Wrangler and Workers Static Assets |
+| Area                  | Implementation                                                  |
+| --------------------- | --------------------------------------------------------------- |
+| Web interface         | Vite, React Router, React, Tailwind CSS and Basalt              |
+| Charts                | Recharts                                                        |
+| Sign-in               | Cloudflare Access and jose JWT verification                     |
+| Data service          | Cloudflare Worker, D1 and Valibot                               |
+| Development and tests | Bun, TypeScript, Vitest, Miniflare and Playwright               |
+| Deployment            | GitHub Actions, Cloudflare CLI (`cf`) and Workers Static Assets |
 
 Dependency versions are recorded in the root [package.json](../package.json) and `bun.lock`.
 

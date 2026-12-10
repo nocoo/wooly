@@ -18,8 +18,8 @@
   "type": "module",
   "packageManager": "bun@1.4.0",
   "scripts": {
-    "dev": "CLOUDFLARE_ENV=local vite --host 127.0.0.1",
-    "build": "vite build",
+    "dev": "cf dev --mode local -- --host 127.0.0.1",
+    "build": "cf build",
     "lint": "biome check --no-errors-on-unmatched --error-on-warnings --max-diagnostics=500 .",
     "lint:fix": "biome check --write --no-errors-on-unmatched --error-on-warnings --max-diagnostics=500 .",
     "test": "vitest run",
@@ -35,10 +35,10 @@
     "prepare": "husky",
     "typecheck": "bun run types && tsc --noEmit && bun run typecheck:worker && bun run typecheck:tests",
     "preview": "vite preview --host 127.0.0.1",
-    "types": "wrangler types worker/worker-configuration.d.ts --env-interface WorkerBindings --include-runtime=false --strict-vars=false",
+    "types": "cf workers types",
     "deploy": "bun scripts/deploy.ts",
-    "deploy:check": "bun run build && wrangler deploy --dry-run",
-    "db:migrate": "wrangler d1 migrations apply DB --local --env local",
+    "deploy:check": "bun run build && cf deploy --prebuilt --dry-run",
+    "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --dir worker/migrations",
     "verify:production": "bun scripts/verify-deployment.ts",
     "typecheck:tests": "tsc --noEmit -p tsconfig.tests.json"
   },
@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@cloudflare/vite-plugin": "1.72.1",
+    "@cloudflare/vite-plugin": "2.0.0",
     "@cloudflare/workers-types": "5.20261203.1",
     "@playwright/test": "1.65.2",
     "@tailwindcss/vite": "4.3.5",
@@ -69,6 +69,7 @@
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-v8": "5.1.2",
+    "cf": "1.0.0",
     "esbuild": "0.28.2",
     "husky": "^9.1.7",
     "jsdom": "31.0.1",
@@ -78,8 +79,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "vitest": "5.1.2",
-    "wrangler": "4.171.0"
+    "vitest": "5.1.2"
   },
   "lint-staged": {
     "*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,json}": [

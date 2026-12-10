@@ -57,7 +57,7 @@ bun run db:migrate
 bun run dev
 ```
 
-打开 `http://127.0.0.1:7014`。本地身份仅在显式 local/test 环境与受信任本地主机生效。`wrangler.jsonc` 已提供 `developer@example.test`，不需要 OAuth 或生产密钥。生产由 Cloudflare Access 登录，Worker 再校验 JWT。
+打开 `http://127.0.0.1:7014`。本地身份仅在显式 local/test 环境与受信任本地主机生效。`cloudflare.config.ts` 已提供 `developer@example.test`，不需要 OAuth 或生产密钥。生产由 Cloudflare Access 登录，Worker 再校验 JWT。
 
 ```text
 src/pages/           React Router 页面
@@ -85,14 +85,14 @@ worker/migrations/   数据库迁移
 
 ## 技术栈
 
-| 部分       | 实现                                            |
-| ---------- | ----------------------------------------------- |
-| Web 界面   | Vite、React Router、React、Tailwind CSS、Basalt |
-| 图表       | Recharts                                        |
-| 登录       | Cloudflare Access、jose JWT 校验                |
-| 数据服务   | Cloudflare Worker、D1、Valibot                  |
-| 开发与测试 | Bun、TypeScript、Vitest、Miniflare、Playwright  |
-| 部署       | GitHub Actions、Wrangler、Workers Static Assets |
+| 部分       | 实现                                                         |
+| ---------- | ------------------------------------------------------------ |
+| Web 界面   | Vite、React Router、React、Tailwind CSS、Basalt              |
+| 图表       | Recharts                                                     |
+| 登录       | Cloudflare Access、jose JWT 校验                             |
+| 数据服务   | Cloudflare Worker、D1、Valibot                               |
+| 开发与测试 | Bun、TypeScript、Vitest、Miniflare、Playwright               |
+| 部署       | GitHub Actions、Cloudflare CLI (`cf`)、Workers Static Assets |
 
 依赖与版本以根 [package.json](package.json) 和 `bun.lock` 为准。
 

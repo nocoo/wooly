@@ -14,7 +14,6 @@ permissions:
 env:
   BUN_VERSION: "1.4.0"
   NODE_VERSION: "26.12.1"
-  WRANGLER_SEND_METRICS: "false"
   CI: "true"
 
 jobs:
@@ -126,10 +125,8 @@ jobs:
       - run: bun run build
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: b1-build
-          path: |
-            dist/
-            .wrangler/deploy/config.json
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
           include-hidden-files: true
           retention-days: 1
           if-no-files-found: error
@@ -198,7 +195,8 @@ jobs:
           install-policy: trusted
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: b1-build
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
       - run: bun run test:api
       - name: Record SHA
         id: record-sha
@@ -223,7 +221,8 @@ jobs:
           install-policy: trusted
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: b1-build
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
       - uses: nocoo/base-ci/.github/actions/setup-playwright@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
         with:
           package-manager: bun
@@ -252,8 +251,9 @@ jobs:
           install-policy: trusted
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: b1-build
-      - run: bunx wrangler deploy --dry-run
+          name: cf-output-${{ github.sha }}
+          path: .cloudflare/output
+      - run: bunx cf deploy --prebuilt --dry-run
       - name: Record SHA
         id: record-sha
         if: always()

@@ -43,6 +43,9 @@ data/*.db
 
 # worker — local dev state and secrets
 .dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
 .wrangler/
 **/.wrangler/
 **/node_modules/

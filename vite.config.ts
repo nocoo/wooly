@@ -11,7 +11,7 @@ export default defineConfig({
     cloudflare({
       remoteBindings: false,
       inspectorPort: false,
-      persistState: { path: process.env.WOOLY_TEST_STATE ?? ".wrangler/state" },
+      persistState: { path: process.env.WOOLY_TEST_STATE ?? ".cloudflare/state" },
     }),
   ],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
