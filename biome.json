@@ -19,7 +19,7 @@
       "!**/bun.lock",
       "!playwright-report",
       "!test-results",
-      "!worker/worker-configuration.d.ts"
+      "!.cloudflare"
     ]
   },
   "formatter": {

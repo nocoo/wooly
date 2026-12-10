@@ -100,7 +100,7 @@ Invalid dataset input returns 400; unknown API paths return JSON 404 and unsuppo
 
 ## Authentication
 
-Cloudflare Access is the production identity provider. Team and audience are configured in `wrangler.jsonc`. `worker/src/auth.ts` uses `jose` to verify RS256 signatures, issuer, audience, expiry and identity claims against cached public JWKS. Mutation requests require a matching `Origin` and reject `Sec-Fetch-Site: cross-site`.
+Cloudflare Access is the production identity provider. Team and audience are configured in `cloudflare.config.ts`. `worker/src/auth.ts` uses `jose` to verify RS256 signatures, issuer, audience, expiry and identity claims against cached public JWKS. Mutation requests require a matching `Origin` and reject `Sec-Fetch-Site: cross-site`.
 
 The UI reads `/api/session`; `/login` is a recovery page. Recovery navigates the top-level browser through Access again, and logout navigates to `/cdn-cgi/access/logout`. Local identity requires explicit local/test bindings, a configured email and the trusted-host checks in `localRequest`; it never activates in production.
 

@@ -1,4 +1,13 @@
-export type Env = WorkerBindings;
+export type Env = Omit<
+  Cloudflare.Env,
+  "ENVIRONMENT" | "CF_ACCESS_TEAM_DOMAIN" | "CF_ACCESS_AUD" | "LOCAL_USER_EMAIL" | "ALLOW_RESET"
+> & {
+  ENVIRONMENT: string;
+  CF_ACCESS_TEAM_DOMAIN: string;
+  CF_ACCESS_AUD: string;
+  LOCAL_USER_EMAIL: string;
+  ALLOW_RESET: string;
+};
 
 export interface AccessUser {
   email: string;

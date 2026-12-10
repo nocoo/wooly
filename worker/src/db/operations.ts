@@ -2,7 +2,7 @@
 // D1 data operations — read/write the full dataset via D1 binding.
 //
 // All operations go through env.DB (D1Database).
-// Local dev uses wrangler dev --local which maps D1 to local SQLite.
+// Local dev uses cf dev --mode local which maps D1 to local SQLite.
 // ---------------------------------------------------------------------------
 
 import type {
