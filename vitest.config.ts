@@ -11,6 +11,8 @@ export default defineConfig({
   },
   test: {
     globals: true,
+    allowOnly: false,
+    passWithNoTests: false,
     environment: "jsdom",
     setupFiles: ["./src/test/setup-dom-globals.ts", "./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],

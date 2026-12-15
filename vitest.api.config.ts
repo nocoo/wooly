@@ -17,6 +17,8 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
+    allowOnly: false,
+    passWithNoTests: false,
     include: ["tests/api/**/*.test.ts"],
     testTimeout: 15_000,
     fileParallelism: true,
