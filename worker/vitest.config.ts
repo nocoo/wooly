@@ -5,6 +5,7 @@ export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
   test: {
     globals: true,
+    allowOnly: false,
     environment: "node",
     include: ["test/**/*.test.ts"],
     passWithNoTests: false,
