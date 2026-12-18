@@ -5,6 +5,82 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] - 2026-12-18
+
+### Changed
+
+- Adopt basalt login-badge component
+- Bump semver to 7.8.6
+- Enforce vitest strict test guards
+- Bump react-router to 8.5.4 (#772)
+- Bump cf to 1.1.0 (#770)
+- Bump @types/node to 26.6.12 (#769)
+- Bump vite to 8.4.2 (#766)
+- Bump @cloudflare/vite-plugin to 2.0.3 (#764)
+- Bump miniflare to 5.20261208.1 (#765)
+- Bump oxc-parser to 0.162.0 (#762)
+- Bump lint-staged to 17.7.0 (#759)
+- Bump @fontsource-variable/dm-sans to 5.3.1 (#757)
+- Bump jose to 6.3.1 (#756)
+- Migrate from wrangler to cf cli 1.0 (#768)
+- Standardize agents.md to v3
+- Bump @biomejs/biome to 2.6.10 (#753)
+- Bump valibot to 1.6.0 (#755)
+- Bump tailwind-merge to 3.7.3 (#751)
+- Bump @playwright/test to 1.65.2 (#745)
+- Bump @cloudflare/workers-types to 5.20261203.1 (#749)
+- Bump wrangler to 4.171.0 (#705)
+- Bump @cloudflare/vite-plugin to 1.72.1 (#754)
+- Bump @vitejs/plugin-react to 6.3.1 (#750)
+- Bump vite to 8.4.1 (#752)
+- Override ws to 8.23.0 to fix GHSA-37g9-w4hg-h9qr (#747)
+- Bump tailwind-merge to 3.7.2 (#746)
+- Bump oxc-parser to 0.161.0 (#744)
+- Bump jose to 6.2.19 (#743)
+- Bump lint-staged to 17.6.3 (#741)
+- Bump vite to 8.4.0 (#736)
+- Bump recharts to 3.11.3 (#727)
+- Bump @types/node to 26.6.11 (#722)
+- Bump @cloudflare/workers-types to 5.20261129.1 (#662)
+- Upgrade @nocoo/basalt to 3.6.3
+- Prune branch-padding test and enforce 90/85 coverage thresholds
+- Bump vitest to 5.1.2 (#732)
+- Bump @vitest/coverage-v8 to 5.1.2 (#731)
+- Bump react-router to 8.5.3 (#726)
+- Bump oxc-parser to 0.160.0 (#725)
+- Bump lint-staged to 17.6.2 (#724)
+- Bump @types/react to 19.3.3 (#723)
+- Bump @biomejs/biome to 2.6.9 (#721)
+- Bump tailwind-merge to 3.7.1 (#716)
+- Bump @cloudflare/vite-plugin to 1.70.2 (#706)
+- Enable PR concurrency cancellation and upgrade base-ci to v2026.25
+- Migrate to unified pipeline.yml (base-ci v2026.24)
+- Upgrade base-ci to v2026.20 (#735)
+- Migrate release workflow to base-ci v2026.19 and production env (#734)
+- Pin base-ci v2026.18, reuse B1 in L3/L4/P1, enable P1 dry-run (#733)
+- Align workflows to base-ci v2026.17 and simplify S1/S2 gates (#729)
+- Enable biome formatter and format codebase
+- Upgrade @nocoo/basalt to 3.6.0
+- Bump jose to 6.2.18 (#714)
+- Bump vitest to 5.1.1 (#712)
+- Bump react-router to 8.5.2 (#711)
+- Bump @vitest/coverage-v8 to 5.1.1 (#710)
+- Bump recharts to 3.11.0 (#709)
+- Bump oxc-parser to 0.159.0 (#704)
+- Bump lint-staged to 17.6.1 (#703)
+- Bump @biomejs/biome to 2.6.8 (#702)
+- Bump @playwright/test to 1.65.1 (#695)
+- Bump base-ci to v2026.16
+- Normalize AGENTS.md to system1 v2 standard
+
+### Fixed
+
+- Hide duplicate sheet close button in SidebarDrawer
+
+### Removed
+
+- Remove duplicate build/typecheck in L1/L2 and prune View coverage padding (#730)
+
 ## [1.0.9] - 2026-11-20
 
 ### Changed
