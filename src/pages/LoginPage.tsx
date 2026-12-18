@@ -26,7 +26,6 @@ export default function LoginPage() {
           />
         </>
       }
-      footer={<>© {new Date().getFullYear()} wooly</>}
     >
       <LoginBadge
         brandName="wooly."
@@ -35,7 +34,7 @@ export default function LoginPage() {
         mark={<Logo size="lg" className="size-14 object-contain" />}
         title="欢迎使用"
         subtitle="验证身份以进入家庭权益控制台"
-        status="安全身份验证"
+        status="Cloudflare Access"
         statusTone="success"
       >
         <LoginProviderButton provider="cloudflare" variant="secondary" onClick={handleAccessSignIn}>
