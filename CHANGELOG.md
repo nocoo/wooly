@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.11] - 2026-12-19
+
+### Changed
+
+- Simplify login badge card by removing footer and updating status label
+
 ## [1.0.10] - 2026-12-18
 
 ### Changed
