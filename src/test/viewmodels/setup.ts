@@ -2,7 +2,7 @@
 // Mocks useDataset() to return the test dataset synchronously,
 // avoiding the need for async fetch + waitFor in every test.
 
-import { vi } from "vitest";
+import { vi } from "bun:test";
 import { getDataset } from "@/data/datasets";
 import type { Dataset } from "@/data/datasets";
 

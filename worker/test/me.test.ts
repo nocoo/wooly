@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { AUTHOR_PROFILE_URL, hashEmail } from "../src/lib/author-profile.js";
 import { handleMe } from "../src/routes/me.js";
 import { makeEnv, stubDb } from "./env.js";

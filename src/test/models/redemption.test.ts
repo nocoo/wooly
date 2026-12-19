@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { addRedemption, removeRedemption, getRedemptionsInWindow } from "@/models/redemption";
 import type { Redemption, CreateRedemptionInput, CycleWindow } from "@/models/types";
 

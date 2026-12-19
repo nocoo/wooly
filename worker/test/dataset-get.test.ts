@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "bun:test";
 import { createD1Miniflare } from "./create-d1-miniflare.js";
 import { readFileSync } from "node:fs";
 import { readAll, resetAll, writeAll } from "../src/db/operations.js";

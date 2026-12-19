@@ -6,8 +6,8 @@ Docs: [README](README.md) · [Dev](docs/08-development.md) · [Notes](docs/10-ma
 ## Commands & Pitfalls
 
 - Dev: `db:migrate` (`cf d1 migrations apply <LOCAL_D1_UUID> --local --dir worker/migrations`) before `bun run dev` (`cf dev --mode local`, `wooly.dev.hexly.ai`, `:7014`); local D1/`developer@example.test` in `cloudflare.config.ts`.
-- Gates: `typecheck` runs `cf workers types` (`.cloudflare/types/index.d.ts`) + tsc; `build` runs `cf build` (`.cloudflare/output`); `deploy:check` runs `cf deploy --prebuilt --dry-run`; `test:worker` covers `worker/src`; `test:api`/`test:e2e:bdd` hit built Worker.
-- Hooks (`prepare`): need `gitleaks`/`osv-scanner`; pre-push ref-targeting, push-ref `G1`, `L4` are `planned`.
+- Gates: `typecheck` runs `cf workers types` (`.cloudflare/types/index.d.ts`) + `bun check --no-script` (root/`worker`/`tests`); `lint`/`format`/`check` use Bun 1.5 native `bunfig.toml` (`bun lint` lacks CSS/HTML rules, Biome static `performance/noDelete`, and `security/noSecrets` — covered by `gitleaks` G1 + `typescript/no-dynamic-delete`); `build` runs `cf build` (`.cloudflare/output`); `deploy:check` runs `cf deploy --prebuilt --dry-run`; `test:unit:coverage` runs `bun test src --environment=jsdom`; `test:worker` runs `bun test worker/test` (Miniflare D1); `test:api`/`test:e2e:bdd` hit built Worker.
+- Hooks (`.githooks/`, `git config core.hooksPath .githooks`): zero-dep `pre-commit`/`pre-push` require `gitleaks`/`osv-scanner`.
 
 ## Invariants
 
@@ -26,7 +26,7 @@ Docs: [README](README.md) · [Dev](docs/08-development.md) · [Notes](docs/10-ma
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml), `quality / Z1: Gate` on `main`).
 
 - All 12 slots enforced (`L3`/`L4`/`P1` reuse `B1`); real Access login (`L4`) `manual`; full `_test_marker` checks `planned`.
-- `L1` (excl. views/`src/data/api.ts`/thin hooks) and `L2` (`worker/vitest.config.ts`) enforce >=80% on all 4 metrics.
+- `L1` (excl. views/`src/data/api.ts`/thin hooks) and `L2` (`worker/src`) run via `base-ci` `bun-test` (`lcov_gate.ts`: aggregate lines >=90%, functions >=90%, unimported=0; Bun LCOV omits `BRF/BRH` branch records).
 
 ## Resources & Isolation
 

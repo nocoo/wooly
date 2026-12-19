@@ -3,7 +3,7 @@
 // This file exercises that branch + the `?? []` defaults that fire when the
 // dataset is unavailable.
 
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "bun:test";
 import { renderHook, act } from "@testing-library/react";
 
 const noopSync = vi.fn();

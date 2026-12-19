@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "bun:test";
 import { ISSUER, type AccessJwtKit } from "./access-jwt.js";
 import { accessJwtKit, createIsolatedWorker } from "./http-worker.js";
 

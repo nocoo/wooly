@@ -29,7 +29,6 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
     breadcrumbs.push({ href: "/sources", label: "权益账户" });
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname triggers close on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname, setMobileOpen]);

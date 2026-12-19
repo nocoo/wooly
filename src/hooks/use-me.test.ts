@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
+import { describe, expect, it, vi, beforeEach, afterEach } from "bun:test";
 import { renderHook, waitFor } from "@testing-library/react";
 import { useMe } from "./use-me";
 

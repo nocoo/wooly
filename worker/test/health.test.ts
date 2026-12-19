@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi } from "bun:test";
 import { version } from "../../package.json";
 import { failingDb, fetchWorker, makeEnv, mockAssets, stubDb } from "./env.js";
 

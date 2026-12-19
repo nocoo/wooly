@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "bun:test";
 import { SignJWT } from "jose";
 import { version } from "../../package.json";
 import { ISSUER, TEST_AUD, type AccessJwtKit } from "./access-jwt.js";
