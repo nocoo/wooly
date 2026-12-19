@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { APP_VERSION } from "@/lib/version";
 
 describe("APP_VERSION", () => {

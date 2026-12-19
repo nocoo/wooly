@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { brokenDb, fetchWorker, makeEnv } from "./env.js";
 
 describe("DB failure → 500 INTERNAL_ERROR envelope", () => {

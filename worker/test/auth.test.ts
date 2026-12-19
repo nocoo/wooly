@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, beforeAll, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, vi } from "bun:test";
 import { SignJWT } from "jose";
 import { authenticate, localRequest, verifyAccess } from "../src/auth.js";
 import { createAccessJwtKit } from "./access-jwt.js";

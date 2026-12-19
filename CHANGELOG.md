@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.13] - 2026-12-19
+
+### Changed
+
+- Migrate tooling and tests from Biome, Husky, Vitest, and TypeScript CLI to Bun 1.5 native `bunfig.toml` (`bun fmt`, `bun lint`, `bun check`, `bun test`) and zero-dependency `.githooks/`
+- Bump pinned `nocoo/base-ci` workflows and actions to `v2026.28` (`75d55d94f2e5`) and runtime to Bun `1.5.0`
+- Update test setup for `bun:test` with `@testing-library/jest-dom` matchers and cleanup, format `index.html` and `src/styles/fonts.css`, and replace `biome-ignore` directives
+- Update `AGENTS.md` to document the Bun 1.5 native toolchain and `.githooks/`
+
 ## [1.0.12] - 2026-12-19
 
 ### Changed

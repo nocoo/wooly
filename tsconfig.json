@@ -20,5 +20,5 @@
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "e2e/**/*.ts", "*.config.ts"],
-  "exclude": ["node_modules", "worker"]
+  "exclude": ["node_modules", "worker", "src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**"]
 }

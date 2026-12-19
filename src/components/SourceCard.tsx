@@ -192,7 +192,7 @@ export function SourceCard({
     : { width: `${progressPercent}%` };
 
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: role="button" + tabIndex + onKeyDown provide equivalent keyboard/AT semantics; switching to <button> breaks the card gradient/aspect layout
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- role="button" + tabIndex + onKeyDown provide equivalent keyboard/AT semantics; switching to <button> breaks the card gradient/aspect layout
     <div
       className={cn(
         "aspect-[86/54] w-full rounded-2xl p-basalt-card relative overflow-hidden flex flex-col",
