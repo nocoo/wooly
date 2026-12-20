@@ -69,7 +69,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "cf": "1.1.0",
+    "cf": "1.2.0",
     "esbuild": "0.28.2",
     "jsdom": "31.3.0",
     "miniflare": "5.20261216.0",
