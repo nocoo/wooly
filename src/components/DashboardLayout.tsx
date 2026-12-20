@@ -3,8 +3,8 @@ import { useLocation } from "react-router";
 import { AppShell, AppMain, AppSkipLink } from "@nocoo/basalt/components/app-shell";
 import { AppHeader, AppHeaderMenuButton, ProjectLinks } from "@nocoo/basalt/components/app-header";
 import { ThemeToggle } from "@nocoo/basalt/components/theme-toggle";
-import { ContentIsland, LayerCard, SidebarDrawer } from "@nocoo/basalt";
-import { AppSidebar, PersistedSidebarProvider } from "@/components/AppSidebar";
+import { ContentIsland, LayerCard, SidebarDrawer, SidebarProvider } from "@nocoo/basalt";
+import { AppSidebar } from "@/components/AppSidebar";
 import { MobileNavProvider, useMobileNav } from "@/components/layout/mobile-nav-context";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -44,9 +44,9 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
       <AppSkipLink href="#main-content">跳至主内容</AppSkipLink>
 
       {!isMobile && (
-        <PersistedSidebarProvider>
+        <SidebarProvider storageKey="wooly:sidebar-collapsed">
           <AppSidebar ariaLabel="主导航" />
-        </PersistedSidebarProvider>
+        </SidebarProvider>
       )}
 
       {isMobile && (
