@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.14] - 2026-12-20
+
+### Changed
+
+- Upgrade `@nocoo/basalt` from `3.6.5` to `3.7.0`.
+- Remove the `[data-slot="sheet-close"]` CSS hide workaround from `src/app/globals.css` while keeping `SidebarToggle mode="dismiss"`.
+- Adopt `<SidebarProvider storageKey="wooly:sidebar-collapsed">`, `<SidebarSearch registerShortcut shortcut="⌘K">`, and structured `SidebarItem` rows inside `SidebarGroup` (with `count`/`countTone="attention"` for optional badges), removing `PersistedSidebarProvider`, custom `⌘K` listener, and manual `railCollapsed` branch.
+
 ## [1.0.13] - 2026-12-19
 
 ### Changed
