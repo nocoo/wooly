@@ -84,6 +84,7 @@ function DashboardLayoutInner({ children }: { children: React.ReactNode }) {
           breadcrumbs={breadcrumbs}
           breadcrumbsLabel="面包屑导航"
           title={title}
+          titleAs="span"
           actions={
             <>
               <ProjectLinks github="nocoo/wooly" hexly="wooly" name="Wooly" />

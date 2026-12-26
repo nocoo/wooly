@@ -60,23 +60,25 @@ export function BarChartCard({
 
   return (
     <LayerCard className={cn("h-full flex flex-col", className)}>
-      <LayerCard.Header className="flex flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
-          <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
-        </div>
-        {headline && (
-          <div className="flex items-baseline gap-3">
-            <h2 className="text-3xl font-semibold text-basalt-foreground font-basalt-display tracking-tight tabular-nums">
-              {headline}
-            </h2>
-            {headlineLabel && (
-              <span className="text-sm text-basalt-muted-foreground">{headlineLabel}</span>
-            )}
+      <LayerCard.Header>
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-2">
+            <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
+            <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
           </div>
-        )}
+          {headline && (
+            <div className="flex items-baseline gap-3">
+              <h2 className="text-3xl font-semibold text-basalt-foreground font-basalt-display tracking-tight tabular-nums">
+                {headline}
+              </h2>
+              {headlineLabel && (
+                <span className="text-sm text-basalt-muted-foreground">{headlineLabel}</span>
+              )}
+            </div>
+          )}
+        </div>
       </LayerCard.Header>
-      <LayerCard.Body className="flex-1 flex flex-col min-h-[200px]">
+      <LayerCard.Body className="flex-1 flex flex-col min-h-52">
         <div className="w-full flex-1">
           <ChartFrame
             ariaLabel={`${title} bar chart`}

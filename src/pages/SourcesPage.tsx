@@ -204,7 +204,7 @@ export default function SourcesPage() {
               label: item.label,
               value: item.value,
               valueClassName:
-                item.tone === "expired" ? "text-basalt-destructive" : "text-basalt-warning",
+                item.tone === "expired" ? "text-basalt-danger" : "text-basalt-warning",
             }))}
             emptyText="暂无到期提醒"
           />
@@ -219,7 +219,7 @@ export default function SourcesPage() {
               variant="ghost"
               size="sm"
               onClick={() => setArchiveOpen(!archiveOpen)}
-              className="flex w-full items-center justify-start gap-2 text-sm text-basalt-muted-foreground hover:text-basalt-foreground transition-colors p-0 h-auto"
+              className="w-full justify-start text-basalt-muted-foreground hover:text-basalt-foreground"
             >
               {archiveOpen ? (
                 <ChevronDown className="h-4 w-4" />
@@ -230,7 +230,7 @@ export default function SourcesPage() {
               <span>已归档 ({vm.archivedSourceCards.length})</span>
             </Button>
             {archiveOpen && (
-              <div className="mt-basalt-space-md grid gap-basalt-layout md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 justify-items-stretch">
+              <div className="mt-4 grid gap-basalt-layout md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 justify-items-stretch">
                 {vm.archivedSourceCards.map((card) => (
                   <SourceCard
                     key={card.id}

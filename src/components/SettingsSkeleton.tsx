@@ -28,17 +28,25 @@ export function SettingsSkeleton() {
             <Skeleton className="h-7 w-24" style={{ width: undefined }} />
           </div>
           {Array.from({ length: 3 }).map((_, i) => (
-            <LayerCard.Well key={i} className="flex items-center justify-between p-3">
+            <LayerCard.Well key={i} className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Skeleton className="h-10 w-10 rounded-full" style={{ width: undefined }} />
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <Skeleton className="h-3.5 w-20" style={{ width: undefined }} />
                   <Skeleton className="h-3 w-28" style={{ width: undefined }} />
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <Skeleton className="h-8 w-8 rounded-md" style={{ width: undefined }} />
-                <Skeleton className="h-8 w-8 rounded-md" style={{ width: undefined }} />
+                <Skeleton
+                  variant="block"
+                  className="h-8 w-8 rounded-basalt-sm"
+                  style={{ width: undefined }}
+                />
+                <Skeleton
+                  variant="block"
+                  className="h-8 w-8 rounded-basalt-sm"
+                  style={{ width: undefined }}
+                />
               </div>
             </LayerCard.Well>
           ))}

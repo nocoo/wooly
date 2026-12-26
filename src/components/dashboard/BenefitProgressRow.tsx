@@ -3,16 +3,16 @@
 import type { BenefitType, BenefitCycleStatus } from "@/models/types";
 import type { BenefitStatusSeverity } from "@/models/benefit";
 import { BenefitStatusBadge } from "@/components/BenefitStatusBadge";
-import { Button, LayerCard, Meter } from "@nocoo/basalt";
+import { Badge, Button, LayerCard, Meter } from "@nocoo/basalt";
 import { Pencil, Trash2, CheckCircle, RefreshCw } from "@nocoo/basalt/icons";
 
-/** Map benefit type to Chinese label */
-const SEVERITY_METER_CLASS: Record<BenefitStatusSeverity, string> = {
-  success: "[--basalt-primary:var(--basalt-heatmap-green-3)]",
-  info: "[--basalt-primary:var(--basalt-info)]",
-  muted: "[--basalt-primary:var(--basalt-muted-foreground)]",
-  warning: "[--basalt-primary:var(--basalt-warning)]",
-  accent: "",
+/** Map benefit status severity to native Basalt Meter tone */
+const SEVERITY_METER_TONE: Record<BenefitStatusSeverity, "default" | "success" | "warning"> = {
+  success: "success",
+  info: "default",
+  muted: "default",
+  warning: "warning",
+  accent: "default",
 };
 
 const TYPE_LABEL: Record<BenefitType, string> = {
@@ -64,9 +64,9 @@ export function BenefitProgressRow({
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <span className="text-sm font-semibold text-basalt-foreground truncate">{name}</span>
           {shared && (
-            <span className="shrink-0 rounded-full bg-basalt-primary/10 px-2 py-0.5 text-[10px] font-medium text-basalt-primary">
+            <Badge tone="info" className="shrink-0">
               共享
-            </span>
+            </Badge>
           )}
           <BenefitStatusBadge status={status} label={statusLabel} className="shrink-0" />
         </div>
@@ -76,7 +76,6 @@ export function BenefitProgressRow({
               size="sm"
               variant="outline"
               onClick={onRedeem}
-              className="h-7 text-xs px-2"
               icon={<CheckCircle className="h-3.5 w-3.5" />}
             >
               核销
@@ -84,10 +83,10 @@ export function BenefitProgressRow({
           )}
           {onEdit && (
             <Button
-              size="icon"
+              size="icon-sm"
               variant="ghost"
               onClick={onEdit}
-              className="h-7 w-7 text-basalt-muted-foreground hover:text-basalt-foreground"
+              className="text-basalt-muted-foreground hover:text-basalt-foreground"
               aria-label="编辑权益"
             >
               <Pencil className="h-3.5 w-3.5" />
@@ -95,10 +94,10 @@ export function BenefitProgressRow({
           )}
           {onDelete && (
             <Button
-              size="icon"
+              size="icon-sm"
               variant="ghost"
               onClick={onDelete}
-              className="h-7 w-7 text-basalt-muted-foreground hover:text-basalt-destructive"
+              className="text-basalt-muted-foreground hover:text-basalt-danger"
               aria-label="删除权益"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -110,7 +109,7 @@ export function BenefitProgressRow({
       {/* Progress / Status display */}
       <div className="mt-3">
         {type === "action" ? (
-          <div className="flex items-center justify-between text-xs text-basalt-muted-foreground py-1 bg-basalt-bright rounded-lg px-2.5 border border-basalt-border/40">
+          <div className="flex items-center justify-between text-xs text-basalt-muted-foreground py-2 bg-basalt-bright rounded-basalt-md px-3 border border-basalt-border/40">
             <span>{TYPE_LABEL[type]}（任务提醒）</span>
             <span className="font-medium text-basalt-foreground">{statusLabel}</span>
           </div>
@@ -119,14 +118,14 @@ export function BenefitProgressRow({
             value={Math.round(progressPercent)}
             label={TYPE_LABEL[type]}
             customValue={`${Math.round(progressPercent)}%`}
+            tone={SEVERITY_METER_TONE[statusSeverity]}
             aria-label={`${name} 使用进度`}
-            className={SEVERITY_METER_CLASS[statusSeverity]}
           />
         )}
       </div>
 
       {/* Footer info: cycle, memo, expiry warning */}
-      <div className="mt-2.5 flex items-center justify-between text-xs text-basalt-muted-foreground">
+      <div className="mt-3 flex items-center justify-between text-xs text-basalt-muted-foreground">
         <div className="flex items-center gap-3">
           {cycleLabel && (
             <span className="flex items-center gap-1">
@@ -134,12 +133,10 @@ export function BenefitProgressRow({
               {cycleLabel}
             </span>
           )}
-          {memo && <span className="truncate max-w-[200px]">{memo}</span>}
+          {memo && <span className="truncate max-w-52">{memo}</span>}
         </div>
         {isExpiringSoon && expiryWarning && (
-          <span className="text-amber-600 dark:text-amber-400 font-medium shrink-0">
-            {expiryWarning}
-          </span>
+          <span className="text-basalt-warning font-medium shrink-0">{expiryWarning}</span>
         )}
       </div>
     </LayerCard.Well>

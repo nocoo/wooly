@@ -15,7 +15,11 @@ export function SourcesSkeleton() {
             <Skeleton key={i} className="h-8 w-16 rounded-full" style={{ width: undefined }} />
           ))}
         </div>
-        <Skeleton className="h-8 w-24 rounded-md shrink-0" style={{ width: undefined }} />
+        <Skeleton
+          variant="block"
+          className="h-8 w-24 rounded-basalt-sm shrink-0"
+          style={{ width: undefined }}
+        />
       </div>
 
       {/* Row 2: source cards (banking-card aspect 86:54) */}
@@ -23,7 +27,8 @@ export function SourcesSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton
             key={i}
-            className="aspect-[86/54] h-auto w-full rounded-2xl"
+            variant="block"
+            className="aspect-[86/54] h-auto w-full rounded-basalt-xl"
             style={{ width: undefined }}
           />
         ))}
@@ -55,10 +60,7 @@ export function SourcesSkeleton() {
         </LayerCard>
         <LayerCard className="space-y-4">
           <Skeleton className="h-4 w-24" style={{ width: undefined }} />
-          <Skeleton
-            className="h-[180px] w-full rounded-basalt-widget"
-            style={{ width: undefined }}
-          />
+          <Skeleton variant="block" height={180} className="w-full rounded-basalt-widget" />
         </LayerCard>
         <LayerCard className="space-y-4">
           <Skeleton className="h-4 w-20" style={{ width: undefined }} />

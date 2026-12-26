@@ -33,7 +33,7 @@ export function RecentListCard({
 }: RecentListCardProps) {
   return (
     <LayerCard className={cn("h-full flex flex-col", className)}>
-      <LayerCard.Header className="flex items-center justify-between">
+      <LayerCard.Header>
         <div className="flex items-center gap-2">
           <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
           <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
@@ -43,7 +43,7 @@ export function RecentListCard({
             variant="ghost"
             size="sm"
             onClick={onViewAll}
-            className="text-xs text-basalt-muted-foreground hover:text-basalt-foreground h-auto p-0"
+            className="text-basalt-muted-foreground hover:text-basalt-foreground"
           >
             查看全部
           </Button>
@@ -58,7 +58,7 @@ export function RecentListCard({
               <div key={item.id} className="flex items-center gap-3">
                 <div
                   className={cn(
-                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-basalt-md",
                     item.iconClassName,
                   )}
                 >

@@ -82,7 +82,7 @@ export function MemberFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[400px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{editing ? "编辑受益人" : "添加受益人"}</DialogTitle>
           <DialogDescription>{editing ? "修改受益人信息" : "添加一位家庭受益人"}</DialogDescription>
@@ -122,18 +122,22 @@ export function MemberFormDialog({
           <div className="space-y-2">
             <span className="text-sm font-medium text-basalt-foreground">头像</span>
             <div className="flex flex-wrap gap-2">
-              {AVATAR_OPTIONS.map((emoji) => (
-                <Button
-                  key={emoji}
-                  type="button"
-                  size="icon"
-                  variant={formInput.avatar === emoji ? "default" : "secondary"}
-                  onClick={() => update({ avatar: emoji })}
-                  className="h-10 w-10 text-xl rounded-xl"
-                >
-                  {emoji}
-                </Button>
-              ))}
+              {AVATAR_OPTIONS.map((emoji) => {
+                const isSelected = formInput.avatar === emoji;
+                return (
+                  <Button
+                    key={emoji}
+                    type="button"
+                    size="icon"
+                    variant={isSelected ? "default" : "secondary"}
+                    aria-pressed={isSelected}
+                    onClick={() => update({ avatar: emoji })}
+                    className="text-xl"
+                  >
+                    {emoji}
+                  </Button>
+                );
+              })}
             </div>
             {formInput.avatar && (
               <Button
@@ -141,7 +145,7 @@ export function MemberFormDialog({
                 variant="ghost"
                 size="sm"
                 onClick={() => update({ avatar: null })}
-                className="text-xs text-basalt-muted-foreground hover:text-basalt-foreground p-0 h-auto"
+                className="text-basalt-muted-foreground hover:text-basalt-foreground"
               >
                 清除头像
               </Button>

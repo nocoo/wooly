@@ -47,7 +47,7 @@ export function RedeemableFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[400px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{editing ? "编辑可兑换项" : "新增可兑换项"}</DialogTitle>
           <DialogDescription>

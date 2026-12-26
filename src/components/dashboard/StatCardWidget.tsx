@@ -45,7 +45,7 @@ export function StatCardWidget({
         icon={Icon ? <Icon strokeWidth={1.5} /> : undefined}
         iconColor={iconColor}
         trend={trend}
-        className={cn("h-full", isPrimary && "ring-1 ring-basalt-primary/30")}
+        className="h-full"
       >
         {showAccentBar && <div className={cn("h-0.5 w-8 rounded-full -mt-1 mb-2", accentClass)} />}
       </BasaltStatCard>

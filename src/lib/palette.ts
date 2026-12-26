@@ -310,3 +310,54 @@ export function getCardTextScheme(colorIndex: number): CardTextScheme | null {
   }
   return null;
 }
+
+// ── Default text scheme for chromatic cards (1-24) and category fallbacks ──
+
+export const DEFAULT_CARD_TEXT_SCHEME: Omit<CardTextScheme, "progressFill"> = {
+  textPrimary: "hsl(0 0% 100%)",
+  textSecondary: "hsl(0 0% 100% / 0.8)",
+  textMuted: "hsl(0 0% 100% / 0.5)",
+  decorOverlayLarge: "hsl(0 0% 100% / 0.14)",
+  decorOverlaySmall: "hsl(0 0% 100% / 0.09)",
+  progressTrack: "hsl(0 0% 100% / 0.15)",
+};
+
+export interface CategoryCardScheme extends CardTextScheme {
+  gradient: string;
+}
+
+export const CATEGORY_CARD_SCHEMES: Readonly<Record<string, CategoryCardScheme>> = {
+  "credit-card": {
+    ...DEFAULT_CARD_TEXT_SCHEME,
+    gradient: "linear-gradient(135deg, hsl(217 33% 17%), hsl(222 47% 11%), hsl(229 84% 5%))",
+    decorOverlayLarge: "hsl(0 0% 100% / 0.10)",
+    decorOverlaySmall: "hsl(0 0% 100% / 0.07)",
+    progressFill: "hsl(46 97% 65% / 0.8)",
+  },
+  insurance: {
+    ...DEFAULT_CARD_TEXT_SCHEME,
+    gradient: "linear-gradient(135deg, hsl(161 94% 30%), hsl(163 94% 24%), hsl(176 69% 22%))",
+    progressFill: "hsl(156 72% 67% / 0.8)",
+  },
+  membership: {
+    ...DEFAULT_CARD_TEXT_SCHEME,
+    gradient: "linear-gradient(135deg, hsl(262 83% 58%), hsl(272 72% 47%), hsl(244 55% 41%))",
+    progressFill: "hsl(252 95% 85% / 0.8)",
+  },
+  telecom: {
+    ...DEFAULT_CARD_TEXT_SCHEME,
+    gradient: "linear-gradient(135deg, hsl(200 98% 39%), hsl(224 76% 48%), hsl(226 71% 40%))",
+    progressFill: "hsl(199 95% 74% / 0.8)",
+  },
+  other: {
+    ...DEFAULT_CARD_TEXT_SCHEME,
+    gradient: "linear-gradient(135deg, hsl(240 5% 34%), hsl(240 5% 26%), hsl(240 4% 16%))",
+    decorOverlayLarge: "hsl(0 0% 100% / 0.12)",
+    decorOverlaySmall: "hsl(0 0% 100% / 0.08)",
+    progressFill: "hsl(240 5% 84% / 0.8)",
+  },
+};
+
+export function getCategoryCardScheme(category: string): CategoryCardScheme {
+  return CATEGORY_CARD_SCHEMES[category] ?? CATEGORY_CARD_SCHEMES.other;
+}

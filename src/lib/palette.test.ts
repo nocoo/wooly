@@ -14,6 +14,8 @@ import {
   getCardProgressFill,
   getCardTextScheme,
   CARD_TEXT_SCHEMES,
+  CATEGORY_CARD_SCHEMES,
+  getCategoryCardScheme,
 } from "./palette";
 
 describe("palette", () => {
@@ -173,6 +175,22 @@ describe("palette", () => {
   describe("CARD_TEXT_SCHEMES", () => {
     it("has 12 schemes (6 black + 6 white card variants)", () => {
       expect(CARD_TEXT_SCHEMES).toHaveLength(12);
+    });
+  });
+
+  describe("getCategoryCardScheme", () => {
+    it("returns dedicated HSL gradient schemes for known categories", () => {
+      for (const category of ["credit-card", "insurance", "membership", "telecom", "other"]) {
+        const scheme = getCategoryCardScheme(category);
+        expect(scheme.gradient).toContain("linear-gradient(");
+        expect(scheme.progressFill).toContain("hsl(");
+        expect(scheme.textPrimary).toContain("hsl(");
+      }
+      expect(Object.keys(CATEGORY_CARD_SCHEMES)).toHaveLength(5);
+    });
+
+    it("falls back to other for unknown categories", () => {
+      expect(getCategoryCardScheme("unknown-cat")).toBe(CATEGORY_CARD_SCHEMES.other);
     });
   });
 });

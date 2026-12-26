@@ -70,20 +70,24 @@ export default function SettingsPage() {
         {/* Left nav */}
         <nav className="lg:col-span-1">
           <LayerCard className="space-y-1">
-            {SECTIONS.map((section) => (
-              <Button
-                key={section.id}
-                variant={vm.activeSection === section.id ? "secondary" : "ghost"}
-                onClick={() => vm.setActiveSection(section.id)}
-                className={cn(
-                  "flex w-full items-center justify-start gap-2 px-3 py-2 text-sm font-normal",
-                  vm.activeSection === section.id && "font-medium text-basalt-foreground",
-                )}
-                icon={<section.icon className="h-4 w-4" strokeWidth={1.5} />}
-              >
-                {section.label}
-              </Button>
-            ))}
+            {SECTIONS.map((section) => {
+              const isActive = vm.activeSection === section.id;
+              return (
+                <Button
+                  key={section.id}
+                  variant={isActive ? "secondary" : "ghost"}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => vm.setActiveSection(section.id)}
+                  className={cn(
+                    "w-full justify-start",
+                    !isActive && "font-normal text-basalt-muted-foreground",
+                  )}
+                  icon={<section.icon className="h-4 w-4" strokeWidth={1.5} />}
+                >
+                  {section.label}
+                </Button>
+              );
+            })}
           </LayerCard>
         </nav>
 
@@ -128,8 +132,8 @@ export default function SettingsPage() {
                       <div className="flex items-center gap-1">
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-foreground"
+                          size="icon-sm"
+                          className="text-basalt-muted-foreground hover:text-basalt-foreground"
                           onClick={() => vm.startEditMember(member.id)}
                           aria-label="编辑受益人"
                         >
@@ -137,8 +141,8 @@ export default function SettingsPage() {
                         </Button>
                         <Button
                           variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-destructive"
+                          size="icon-sm"
+                          className="text-basalt-muted-foreground hover:text-basalt-danger"
                           onClick={() => handleDeleteClick(member.id, member.name)}
                           aria-label="删除受益人"
                         >
@@ -212,7 +216,7 @@ export default function SettingsPage() {
 
               <Button
                 variant="outline"
-                className="text-basalt-destructive hover:text-basalt-destructive"
+                className="text-basalt-danger hover:text-basalt-danger"
                 onClick={logout}
                 icon={<LogOut className="h-4 w-4" />}
               >

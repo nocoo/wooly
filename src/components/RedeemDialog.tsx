@@ -60,7 +60,7 @@ export function RedeemDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>确认核销</DialogTitle>
           <DialogDescription>确认使用以下权益</DialogDescription>
@@ -71,7 +71,7 @@ export function RedeemDialog({
             e.preventDefault();
             handleConfirm();
           }}
-          className="space-y-4 py-2"
+          className="space-y-4"
         >
           {/* Benefit info */}
           <LayerCard.Well className="space-y-1">
@@ -86,18 +86,21 @@ export function RedeemDialog({
           <div className="space-y-2">
             <span className="text-sm font-medium text-basalt-foreground">使用人</span>
             <div className="flex flex-wrap gap-2">
-              {members.map((member) => (
-                <Button
-                  key={member.id}
-                  type="button"
-                  size="sm"
-                  variant={selectedMemberId === member.id ? "default" : "secondary"}
-                  onClick={() => setSelectedMemberId(member.id)}
-                  className="rounded-full px-3 h-8 text-xs font-normal"
-                >
-                  {member.name}
-                </Button>
-              ))}
+              {members.map((member) => {
+                const isSelected = selectedMemberId === member.id;
+                return (
+                  <Button
+                    key={member.id}
+                    type="button"
+                    size="sm"
+                    variant={isSelected ? "default" : "secondary"}
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedMemberId(member.id)}
+                  >
+                    {member.name}
+                  </Button>
+                );
+              })}
             </div>
           </div>
 

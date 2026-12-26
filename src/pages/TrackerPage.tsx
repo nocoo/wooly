@@ -47,7 +47,7 @@ export default function TrackerPage() {
     label: `${r.benefitName} · ${r.memberName}`,
     sublabel: `${r.redeemedAt.slice(0, 10)} · ${r.sourceName}`,
     icon: CheckCircle,
-    iconClassName: "bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400",
+    iconClassName: "bg-basalt-success-tint text-basalt-success",
     rightText: r.memo ?? undefined,
   }));
 
@@ -64,19 +64,19 @@ export default function TrackerPage() {
     {
       icon: ClipboardList,
       label: "查看账户",
-      colorClassName: "bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400",
+      colorClassName: "bg-basalt-info-tint text-basalt-info",
       onClick: () => navigate("/sources"),
     },
     {
       icon: Plus,
       label: "添加账户",
-      colorClassName: "bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400",
+      colorClassName: "bg-basalt-warning-tint text-basalt-warning",
       onClick: () => navigate("/sources"),
     },
     {
       icon: Zap,
       label: "仪表盘",
-      colorClassName: "bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-400",
+      colorClassName: "bg-basalt-tag-violet text-basalt-tag-violet-foreground",
       onClick: () => navigate("/"),
     },
   ];
@@ -149,7 +149,7 @@ export default function TrackerPage() {
                     key={r.id}
                     variant="ghost"
                     size="sm"
-                    className="text-xs text-basalt-muted-foreground"
+                    className="text-basalt-muted-foreground"
                     onClick={() => handleUndo(r.id, r.benefitName)}
                     icon={<Undo2 className="h-3 w-3" />}
                   >
@@ -191,14 +191,13 @@ export default function TrackerPage() {
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center">
                     {item.isExpiringSoon && (
-                      <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">
+                      <span className="text-xs text-basalt-warning font-medium">
                         {item.daysUntilEnd}天后过期
                       </span>
                     )}
                     <Button
                       size="sm"
                       variant="outline"
-                      className="text-xs text-basalt-primary hover:text-basalt-primary"
                       onClick={() =>
                         setRedeemTarget({
                           benefitId: item.id,
@@ -219,7 +218,7 @@ export default function TrackerPage() {
                 {/* Progress / Status display */}
                 <div>
                   {item.type === "action" ? (
-                    <div className="flex items-center justify-between text-xs text-basalt-muted-foreground py-2 bg-basalt-bright rounded-lg px-3 border border-basalt-border/40">
+                    <div className="flex items-center justify-between text-xs text-basalt-muted-foreground py-2 bg-basalt-bright rounded-basalt-md px-3 border border-basalt-border/40">
                       <span>任务提醒</span>
                       <span className="font-medium text-basalt-foreground">{item.statusLabel}</span>
                     </div>
@@ -228,10 +227,8 @@ export default function TrackerPage() {
                       value={Math.round(item.progressPercent)}
                       label={item.type === "quota" ? "次数型" : "额度型"}
                       customValue={item.statusLabel}
+                      tone={item.isExpiringSoon ? "warning" : "default"}
                       aria-label={`${item.benefitName} 使用进度`}
-                      className={
-                        item.isExpiringSoon ? "[--basalt-primary:var(--basalt-warning)]" : undefined
-                      }
                     />
                   )}
                 </div>

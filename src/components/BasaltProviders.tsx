@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { Link } from "react-router";
 import { ThemeProvider, TooltipProvider, LinkProvider, Toaster } from "@nocoo/basalt";
 import { AccentProvider } from "@nocoo/basalt/providers/accent";
@@ -10,21 +10,28 @@ const PALETTE_OVERRIDES = {
   },
 } as const;
 
-function AppRouterLink({
-  href,
-  className,
-  children,
-}: {
+type AppRouterLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
-  className?: string;
   children?: ReactNode;
-}) {
+};
+
+const AppRouterLink = forwardRef<HTMLAnchorElement, AppRouterLinkProps>(function AppRouterLink(
+  { href, children, ...props },
+  ref,
+) {
+  if (/^(https?:\/\/|mailto:|tel:|\/cdn-cgi\/)/.test(href)) {
+    return (
+      <a ref={ref} href={href} {...props}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <Link to={href} className={className}>
+    <Link ref={ref} to={href} {...props}>
       {children}
     </Link>
   );
-}
+});
 
 export function BasaltProviders({ children }: { children: ReactNode }) {
   return (
