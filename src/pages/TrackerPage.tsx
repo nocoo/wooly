@@ -149,7 +149,7 @@ export default function TrackerPage() {
                     key={r.id}
                     variant="ghost"
                     size="sm"
-                    className="text-xs text-basalt-muted-foreground"
+                    className="text-basalt-muted-foreground"
                     onClick={() => handleUndo(r.id, r.benefitName)}
                     icon={<Undo2 className="h-3 w-3" />}
                   >
@@ -198,7 +198,6 @@ export default function TrackerPage() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="text-xs text-basalt-primary hover:text-basalt-primary"
                       onClick={() =>
                         setRedeemTarget({
                           benefitId: item.id,

@@ -43,7 +43,7 @@ export function RecentListCard({
             variant="ghost"
             size="sm"
             onClick={onViewAll}
-            className="text-xs text-basalt-muted-foreground hover:text-basalt-foreground h-auto p-0"
+            className="text-basalt-muted-foreground hover:text-basalt-foreground"
           >
             查看全部
           </Button>

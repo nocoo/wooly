@@ -64,8 +64,8 @@ export function PointsSourceCard({
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                size="icon"
-                className="h-8 w-8 shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+                size="icon-sm"
+                className="shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
                 aria-label="更多操作"
                 onClick={(e) => e.stopPropagation()}
               >

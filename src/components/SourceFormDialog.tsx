@@ -340,10 +340,12 @@ export function SourceFormDialog({
                     <Button
                       key={network}
                       type="button"
+                      size="lg"
                       variant={isSelected ? "default" : "outline"}
+                      aria-pressed={isSelected}
                       title={CARD_NETWORK_LABELS[network]}
                       onClick={() => update({ cardNetwork: isSelected ? null : network })}
-                      className="p-2 h-10 flex items-center justify-center"
+                      className="w-full"
                     >
                       <NetworkLogo
                         className="h-6 w-auto"

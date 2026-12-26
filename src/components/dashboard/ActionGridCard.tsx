@@ -38,8 +38,9 @@ export function ActionGridCard({
             <Button
               key={action.label}
               variant="outline"
+              size="tile"
               onClick={action.onClick}
-              className="flex flex-col items-center justify-center gap-2 rounded-xl p-3 h-auto min-h-20"
+              className="min-h-20"
             >
               <div
                 className={cn(

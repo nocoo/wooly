@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@nocoo/basalt/components/select";
+import { SegmentControl } from "@nocoo/basalt/components/segment-control";
 import type { BenefitType, CreateBenefitInput, ValidationError } from "@/models/types";
 
 export interface BenefitFormDialogProps {
@@ -161,36 +162,17 @@ export function BenefitFormDialog({
             <span id="benefit-type-label" className="text-sm font-medium text-basalt-foreground">
               权益类型 *
             </span>
-            <div
-              className="grid grid-cols-3 gap-2"
-              role="group"
+            <SegmentControl
+              appearance="surface"
+              fullWidth
               aria-labelledby="benefit-type-label"
-            >
-              {TYPE_OPTIONS.map((opt) => {
-                const isSelected = formInput.type === opt.value;
-                return (
-                  <Button
-                    key={opt.value}
-                    type="button"
-                    variant={isSelected ? "default" : "secondary"}
-                    aria-pressed={isSelected}
-                    onClick={() => handleTypeChange(opt.value)}
-                    className="flex flex-col items-center justify-center p-3 h-auto min-h-[64px]"
-                  >
-                    <span className="text-sm font-medium">{opt.label}</span>
-                    <span
-                      className={`text-[10px] mt-0.5 line-clamp-1 ${
-                        isSelected
-                          ? "text-basalt-primary-foreground/90 font-medium"
-                          : "text-basalt-muted-foreground"
-                      }`}
-                    >
-                      {opt.description}
-                    </span>
-                  </Button>
-                );
-              })}
-            </div>
+              options={TYPE_OPTIONS.map((opt) => ({ value: opt.value, label: opt.label }))}
+              value={formInput.type}
+              onValueChange={(value) => handleTypeChange(value as BenefitType)}
+            />
+            <p className="text-xs text-basalt-muted-foreground">
+              {TYPE_OPTIONS.find((opt) => opt.value === formInput.type)?.description}
+            </p>
             {getFieldError(errors, "type") && (
               <p className="text-xs text-basalt-danger">{getFieldError(errors, "type")}</p>
             )}

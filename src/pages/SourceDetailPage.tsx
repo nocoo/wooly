@@ -208,8 +208,8 @@ function PointsDetailView({ pointsSourceId }: { pointsSourceId: string }) {
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-foreground"
+                    size="icon-sm"
+                    className="text-basalt-muted-foreground hover:text-basalt-foreground"
                     onClick={() => vm.startEditRedeemable(row.id)}
                     aria-label="编辑兑换项"
                   >
@@ -217,8 +217,8 @@ function PointsDetailView({ pointsSourceId }: { pointsSourceId: string }) {
                   </Button>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-danger"
+                    size="icon-sm"
+                    className="text-basalt-muted-foreground hover:text-basalt-danger"
                     onClick={() => setDeleteTarget({ id: row.id, name: row.name })}
                     aria-label="删除兑换项"
                   >

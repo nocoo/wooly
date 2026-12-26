@@ -219,7 +219,7 @@ export default function SourcesPage() {
               variant="ghost"
               size="sm"
               onClick={() => setArchiveOpen(!archiveOpen)}
-              className="flex w-full items-center justify-start gap-2 text-sm text-basalt-muted-foreground hover:text-basalt-foreground transition-colors p-0 h-auto"
+              className="w-full justify-start text-basalt-muted-foreground hover:text-basalt-foreground"
             >
               {archiveOpen ? (
                 <ChevronDown className="h-4 w-4" />

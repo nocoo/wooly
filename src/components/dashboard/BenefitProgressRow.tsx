@@ -76,7 +76,6 @@ export function BenefitProgressRow({
               size="sm"
               variant="outline"
               onClick={onRedeem}
-              className="h-7 text-xs px-2"
               icon={<CheckCircle className="h-3.5 w-3.5" />}
             >
               核销
@@ -84,10 +83,10 @@ export function BenefitProgressRow({
           )}
           {onEdit && (
             <Button
-              size="icon"
+              size="icon-sm"
               variant="ghost"
               onClick={onEdit}
-              className="h-7 w-7 text-basalt-muted-foreground hover:text-basalt-foreground"
+              className="text-basalt-muted-foreground hover:text-basalt-foreground"
               aria-label="编辑权益"
             >
               <Pencil className="h-3.5 w-3.5" />
@@ -95,10 +94,10 @@ export function BenefitProgressRow({
           )}
           {onDelete && (
             <Button
-              size="icon"
+              size="icon-sm"
               variant="ghost"
               onClick={onDelete}
-              className="h-7 w-7 text-basalt-muted-foreground hover:text-basalt-danger"
+              className="text-basalt-muted-foreground hover:text-basalt-danger"
               aria-label="删除权益"
             >
               <Trash2 className="h-3.5 w-3.5" />

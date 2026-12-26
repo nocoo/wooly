@@ -1,7 +1,6 @@
 "use client";
 
-import { Button } from "@nocoo/basalt";
-import { cn } from "@/lib/utils";
+import { SegmentControl } from "@nocoo/basalt/components/segment-control";
 
 export interface MemberFilterOption {
   id: string | null;
@@ -15,30 +14,22 @@ export interface MemberFilterBarProps {
   className?: string;
 }
 
+const ALL_VALUE = "__all__";
+
 export function MemberFilterBar({
   members,
   selectedId,
   onSelect,
   className,
 }: MemberFilterBarProps) {
-  const options: MemberFilterOption[] = [{ id: null, label: "全部" }, ...members];
-
   return (
-    <div className={cn("flex flex-wrap gap-1.5", className)}>
-      {options.map((opt) => {
-        const isActive = opt.id === selectedId;
-        return (
-          <Button
-            key={opt.id ?? "__all__"}
-            size="sm"
-            variant={isActive ? "default" : "secondary"}
-            onClick={() => onSelect(opt.id)}
-            className="rounded-full px-3 h-8 text-xs font-normal"
-          >
-            {opt.label}
-          </Button>
-        );
-      })}
-    </div>
+    <SegmentControl
+      aria-label="按受益人筛选"
+      allOption={{ value: ALL_VALUE, label: "全部" }}
+      options={members.map((m) => ({ value: m.id ?? ALL_VALUE, label: m.label }))}
+      value={selectedId ?? ALL_VALUE}
+      onValueChange={(value) => onSelect(value === ALL_VALUE ? null : value)}
+      className={className}
+    />
   );
 }

@@ -86,18 +86,21 @@ export function RedeemDialog({
           <div className="space-y-2">
             <span className="text-sm font-medium text-basalt-foreground">使用人</span>
             <div className="flex flex-wrap gap-2">
-              {members.map((member) => (
-                <Button
-                  key={member.id}
-                  type="button"
-                  size="sm"
-                  variant={selectedMemberId === member.id ? "default" : "secondary"}
-                  onClick={() => setSelectedMemberId(member.id)}
-                  className="rounded-full px-3 h-8 text-xs font-normal"
-                >
-                  {member.name}
-                </Button>
-              ))}
+              {members.map((member) => {
+                const isSelected = selectedMemberId === member.id;
+                return (
+                  <Button
+                    key={member.id}
+                    type="button"
+                    size="sm"
+                    variant={isSelected ? "default" : "secondary"}
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedMemberId(member.id)}
+                  >
+                    {member.name}
+                  </Button>
+                );
+              })}
             </div>
           </div>
 
