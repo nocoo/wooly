@@ -82,7 +82,7 @@ export function MemberFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[400px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{editing ? "编辑受益人" : "添加受益人"}</DialogTitle>
           <DialogDescription>{editing ? "修改受益人信息" : "添加一位家庭受益人"}</DialogDescription>

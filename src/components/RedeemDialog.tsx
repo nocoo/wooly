@@ -60,7 +60,7 @@ export function RedeemDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>确认核销</DialogTitle>
           <DialogDescription>确认使用以下权益</DialogDescription>
@@ -71,7 +71,7 @@ export function RedeemDialog({
             e.preventDefault();
             handleConfirm();
           }}
-          className="space-y-4 py-2"
+          className="space-y-4"
         >
           {/* Benefit info */}
           <LayerCard.Well className="space-y-1">

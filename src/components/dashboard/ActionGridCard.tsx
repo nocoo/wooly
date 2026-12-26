@@ -26,9 +26,11 @@ export function ActionGridCard({
 }: ActionGridCardProps) {
   return (
     <LayerCard className={cn("h-full flex flex-col", className)}>
-      <LayerCard.Header className="flex items-center gap-2">
-        <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
-        <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
+      <LayerCard.Header>
+        <div className="flex items-center gap-2">
+          <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
+          <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
+        </div>
       </LayerCard.Header>
       <LayerCard.Body className="flex-1 flex flex-col">
         <div className="flex-1 grid grid-cols-2 gap-2">
@@ -37,11 +39,11 @@ export function ActionGridCard({
               key={action.label}
               variant="outline"
               onClick={action.onClick}
-              className="flex flex-col items-center justify-center gap-2 rounded-xl p-3 h-auto min-h-[80px]"
+              className="flex flex-col items-center justify-center gap-2 rounded-xl p-3 h-auto min-h-20"
             >
               <div
                 className={cn(
-                  "flex h-9 w-9 items-center justify-center rounded-lg",
+                  "flex h-9 w-9 items-center justify-center rounded-basalt-md",
                   action.colorClassName,
                 )}
               >

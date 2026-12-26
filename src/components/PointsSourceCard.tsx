@@ -37,10 +37,8 @@ export function PointsSourceCard({
 }: PointsSourceCardProps) {
   return (
     <LayerCard
-      className={cn(
-        "p-basalt-card-lg hover:bg-basalt-accent/40 transition-colors cursor-pointer",
-        className,
-      )}
+      padding="lg"
+      className={cn(onClick && "cursor-pointer", className)}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -54,8 +52,8 @@ export function PointsSourceCard({
     >
       {/* Header: icon + name + menu */}
       <div className="flex items-start gap-3 mb-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 shrink-0">
-          <Coins className="h-5 w-5 text-amber-600" strokeWidth={1.5} />
+        <div className="flex h-10 w-10 items-center justify-center rounded-basalt-md bg-basalt-warning-tint shrink-0">
+          <Coins className="h-5 w-5 text-basalt-warning" strokeWidth={1.5} />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-basalt-foreground truncate">{name}</p>
@@ -68,6 +66,7 @@ export function PointsSourceCard({
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+                aria-label="更多操作"
                 onClick={(e) => e.stopPropagation()}
               >
                 <MoreVertical className="h-4 w-4" />
@@ -87,11 +86,11 @@ export function PointsSourceCard({
               )}
               {onDelete && (
                 <DropdownMenuItem
+                  variant="destructive"
                   onClick={(e) => {
                     e.stopPropagation();
                     onDelete();
                   }}
-                  className="text-basalt-destructive focus:text-basalt-destructive"
                 >
                   <Trash2 className="h-4 w-4 mr-2" />
                   删除
@@ -107,7 +106,7 @@ export function PointsSourceCard({
         <p className="text-2xl font-semibold text-basalt-foreground font-basalt-display tracking-tight tabular-nums">
           {balance.toLocaleString()}
         </p>
-        <p className="text-xs text-basalt-muted-foreground mt-0.5">积分余额</p>
+        <p className="text-xs text-basalt-muted-foreground mt-1">积分余额</p>
       </div>
 
       {/* Redeemables info */}

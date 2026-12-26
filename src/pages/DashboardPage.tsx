@@ -32,7 +32,7 @@ export default function DashboardPage() {
   const urgencyColorClass = (urgency: "urgent" | "warning" | "normal") => {
     switch (urgency) {
       case "urgent":
-        return "text-basalt-destructive";
+        return "text-basalt-danger";
       case "warning":
         return "text-basalt-warning";
       case "normal":
@@ -70,12 +70,12 @@ export default function DashboardPage() {
     };
   });
 
-  // Per-stat visual treatment: use semantic warning/info/destructive tokens
+  // Per-stat visual treatment: use semantic solid fill tokens for accent bars
   const statAccents = [
     undefined, // primary variant supplies its own gradient
-    "bg-basalt-warning", // 即将过期 — semantic warning
-    "bg-basalt-info", // 当期已用 — semantic info
-    "bg-basalt-destructive", // 已用完 — semantic destructive
+    "bg-basalt-warning-solid", // 即将过期 — semantic warning
+    "bg-basalt-info-solid", // 当期已用 — semantic info
+    "bg-basalt-danger-solid", // 已用完 — semantic danger
   ];
 
   return (

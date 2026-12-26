@@ -33,13 +33,15 @@ export function RadialProgressCard({
 
   return (
     <LayerCard className={cn("h-full flex flex-col", className)}>
-      <LayerCard.Header className="flex items-center gap-2">
-        <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
-        <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
+      <LayerCard.Header>
+        <div className="flex items-center gap-2">
+          <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
+          <span className="text-sm font-normal text-basalt-muted-foreground">{title}</span>
+        </div>
       </LayerCard.Header>
       <LayerCard.Body className="flex-1 flex flex-col items-center justify-between">
-        <div className="w-full flex-1 flex items-center justify-center min-h-[140px] max-h-[180px]">
-          <div className="relative h-full w-full max-w-[200px]">
+        <div className="w-full flex-1 flex items-center justify-center min-h-36 max-h-44">
+          <div className="relative h-full w-full max-w-48">
             <ChartFrame
               ariaLabel={`${title}: ${percentage}%`}
               className="h-full w-full"
@@ -86,7 +88,7 @@ export function RadialProgressCard({
           )}
         >
           {segments.map((seg) => (
-            <div key={seg.label} className="flex flex-col items-center gap-0.5">
+            <div key={seg.label} className="flex flex-col items-center gap-1">
               <span className="text-sm font-medium text-basalt-foreground font-basalt-display tabular-nums">
                 {seg.value}
               </span>

@@ -12,6 +12,7 @@ import {
   NfcIcon,
 } from "@nocoo/basalt/icons";
 import {
+  Badge,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -25,82 +26,9 @@ import {
   getCardGradient,
   getCardProgressFill,
   getCardTextScheme,
+  getCategoryCardScheme,
   COLOR_SCHEME_COUNT,
 } from "@/lib/palette";
-
-// ---------------------------------------------------------------------------
-// Category visuals — gradient + text color scheme per category
-// ---------------------------------------------------------------------------
-
-interface CategoryColorScheme {
-  gradient: string;
-  overlayLarge: string;
-  overlaySmall: string;
-  textPrimary: string;
-  textSecondary: string;
-  textMuted: string;
-  progressTrack: string;
-  progressFill: string;
-  chipHighContrast: boolean;
-}
-
-const CATEGORY_SCHEMES: Record<string, CategoryColorScheme> = {
-  "credit-card": {
-    gradient: "from-slate-800 via-slate-900 to-slate-950",
-    overlayLarge: "bg-white/[0.10]",
-    overlaySmall: "bg-white/[0.07]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    textMuted: "text-white/50",
-    progressTrack: "bg-white/15",
-    progressFill: "bg-amber-300/80",
-    chipHighContrast: true,
-  },
-  insurance: {
-    gradient: "from-emerald-600 via-emerald-700 to-teal-800",
-    overlayLarge: "bg-white/[0.14]",
-    overlaySmall: "bg-white/[0.09]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    textMuted: "text-white/50",
-    progressTrack: "bg-white/15",
-    progressFill: "bg-emerald-300/80",
-    chipHighContrast: false,
-  },
-  membership: {
-    gradient: "from-violet-600 via-purple-700 to-indigo-800",
-    overlayLarge: "bg-white/[0.14]",
-    overlaySmall: "bg-white/[0.09]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    textMuted: "text-white/50",
-    progressTrack: "bg-white/15",
-    progressFill: "bg-violet-300/80",
-    chipHighContrast: false,
-  },
-  telecom: {
-    gradient: "from-sky-600 via-blue-700 to-blue-800",
-    overlayLarge: "bg-white/[0.14]",
-    overlaySmall: "bg-white/[0.09]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    textMuted: "text-white/50",
-    progressTrack: "bg-white/15",
-    progressFill: "bg-sky-300/80",
-    chipHighContrast: false,
-  },
-  other: {
-    gradient: "from-zinc-600 via-zinc-700 to-zinc-800",
-    overlayLarge: "bg-white/[0.12]",
-    overlaySmall: "bg-white/[0.08]",
-    textPrimary: "text-white",
-    textSecondary: "text-white/80",
-    textMuted: "text-white/50",
-    progressTrack: "bg-white/15",
-    progressFill: "bg-zinc-300/80",
-    chipHighContrast: false,
-  },
-};
 
 // ---------------------------------------------------------------------------
 // Props
@@ -168,39 +96,42 @@ export function SourceCard({
   const [faviconError, setFaviconError] = useState(false);
   const progressPercent = totalCount > 0 ? Math.round((usedCount / totalCount) * 100) : 0;
 
-  const cs = CATEGORY_SCHEMES[category] ?? CATEGORY_SCHEMES.other;
+  const categoryScheme = getCategoryCardScheme(category);
   const CategoryIcon = CATEGORY_ICONS[category] ?? CATEGORY_ICONS.other;
   const showFavicon = icon.type === "favicon" && !faviconError;
 
-  // When colorIndex is set, use inline gradient styles; otherwise fall back to category scheme
+  // When colorIndex is set, use the 36-color persisted palette; otherwise fall back to category scheme
   const hasCustomColor = colorIndex !== null && colorIndex >= 1 && colorIndex <= COLOR_SCHEME_COUNT;
   const isWhiteCard = hasCustomColor && colorIndex >= 31 && colorIndex <= 36;
-  const gradientStyle = hasCustomColor ? { background: getCardGradient(colorIndex) } : undefined;
+  const gradientStyle = {
+    background: hasCustomColor ? getCardGradient(colorIndex) : categoryScheme.gradient,
+  };
 
   // Black card variants (25-30) and white card variants (31-36) carry custom
-  // text + decoration + progress colors via inline styles.
-  const textScheme = hasCustomColor ? getCardTextScheme(colorIndex) : null;
-  const textPrimaryStyle = textScheme ? { color: textScheme.textPrimary } : undefined;
-  const textSecondaryStyle = textScheme ? { color: textScheme.textSecondary } : undefined;
-  const textMutedStyle = textScheme ? { color: textScheme.textMuted } : undefined;
-  const decorLargeStyle = textScheme ? { background: textScheme.decorOverlayLarge } : undefined;
-  const decorSmallStyle = textScheme ? { background: textScheme.decorOverlaySmall } : undefined;
-  const progressTrackStyle = textScheme ? { background: textScheme.progressTrack } : undefined;
-
-  const progressFillStyle = hasCustomColor
-    ? { width: `${progressPercent}%`, background: getCardProgressFill(colorIndex) }
-    : { width: `${progressPercent}%` };
+  // text + decoration + progress colors; chromatic (1-24) and fallbacks use categoryScheme.
+  const activeScheme = (hasCustomColor ? getCardTextScheme(colorIndex) : null) ?? categoryScheme;
+  const textPrimaryStyle = { color: activeScheme.textPrimary };
+  const textSecondaryStyle = { color: activeScheme.textSecondary };
+  const textMutedStyle = { color: activeScheme.textMuted };
+  const decorLargeStyle = { background: activeScheme.decorOverlayLarge };
+  const decorSmallStyle = { background: activeScheme.decorOverlaySmall };
+  const progressTrackStyle = { background: activeScheme.progressTrack };
+  const iconWellStyle = {
+    background: isWhiteCard ? "hsl(0 0% 0% / 0.06)" : "hsl(0 0% 100% / 0.10)",
+  };
+  const progressFillStyle = {
+    width: `${progressPercent}%`,
+    background: hasCustomColor ? getCardProgressFill(colorIndex) : categoryScheme.progressFill,
+  };
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- role="button" + tabIndex + onKeyDown provide equivalent keyboard/AT semantics; switching to <button> breaks the card gradient/aspect layout
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- role="button" + tabIndex + onKeyDown provide equivalent keyboard/AT semantics; switching to a native button element breaks the card gradient/aspect layout
     <div
       className={cn(
-        "aspect-[86/54] w-full rounded-2xl p-basalt-card relative overflow-hidden flex flex-col",
-        !hasCustomColor && "bg-gradient-to-br",
-        !hasCustomColor && cs.gradient,
+        "aspect-[86/54] w-full rounded-basalt-xl p-basalt-card relative overflow-hidden flex flex-col",
         // White cards need a soft ring to keep their boundary visible on the
         // L1 page background (which is also near-white in light mode).
-        isWhiteCard && "ring-1 ring-black/[0.06] shadow-sm",
+        isWhiteCard && "ring-1 ring-inset ring-basalt-border/60 shadow-basalt-card",
         !archived && "cursor-pointer",
         archived && "opacity-60",
       )}
@@ -217,25 +148,19 @@ export function SourceCard({
       }
     >
       {/* Decorative circles */}
+      <div className="absolute -top-16 -right-16 h-52 w-52 rounded-full" style={decorLargeStyle} />
       <div
-        className={cn(
-          "absolute -top-16 -right-16 h-52 w-52 rounded-full",
-          !textScheme && cs.overlayLarge,
-        )}
-        style={decorLargeStyle}
-      />
-      <div
-        className={cn(
-          "absolute -bottom-10 -left-10 h-40 w-40 rounded-full",
-          !textScheme && cs.overlaySmall,
-        )}
+        className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full"
         style={decorSmallStyle}
       />
 
       {/* Top row: icon + name + menu */}
       <div className="flex items-start justify-between relative z-10">
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 shrink-0 overflow-hidden">
+          <div
+            className="flex h-11 w-11 items-center justify-center rounded-basalt-lg shrink-0 overflow-hidden"
+            style={iconWellStyle}
+          >
             {showFavicon ? (
               <img
                 src={`https://favicon.im/${icon.value}`}
@@ -246,21 +171,14 @@ export function SourceCard({
                 onError={() => setFaviconError(true)}
               />
             ) : (
-              <CategoryIcon
-                className={cn("h-5 w-5", cs.textSecondary)}
-                style={textSecondaryStyle}
-                strokeWidth={1.5}
-              />
+              <CategoryIcon className="h-5 w-5" style={textSecondaryStyle} strokeWidth={1.5} />
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p
-              className={cn("text-base font-semibold truncate", cs.textPrimary)}
-              style={textPrimaryStyle}
-            >
+            <p className="text-base font-semibold truncate" style={textPrimaryStyle}>
               {name}
             </p>
-            <p className={cn("text-xs mt-1", cs.textMuted)} style={textMutedStyle}>
+            <p className="text-xs mt-1" style={textMutedStyle}>
               {memberName} · {categoryLabel}
             </p>
           </div>
@@ -269,22 +187,18 @@ export function SourceCard({
         <div className="flex items-center gap-1 shrink-0">
           {/* Status badges */}
           {isExpired && (
-            <span className="inline-flex items-center rounded-full bg-red-500/20 px-2 py-0.5 text-[11px] font-medium text-red-200">
+            <Badge tone="danger" variant="solid">
               已过期
-            </span>
+            </Badge>
           )}
           {!isExpired && isExpiringSoon && (
-            <span className="inline-flex items-center rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-medium text-amber-200">
+            <Badge tone="warning" variant="solid">
               即将到期
-            </span>
+            </Badge>
           )}
 
           {/* Contactless icon */}
-          <NfcIcon
-            className={cn("h-6 w-6", cs.textMuted)}
-            style={textMutedStyle}
-            strokeWidth={1.5}
-          />
+          <NfcIcon className="h-6 w-6" style={textMutedStyle} strokeWidth={1.5} />
 
           {/* Menu */}
           {(onEdit || onToggleArchive || onDelete) && (
@@ -293,7 +207,9 @@ export function SourceCard({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className={cn("h-8 w-8 shrink-0 hover:bg-white/10", cs.textMuted)}
+                  className="h-8 w-8 shrink-0"
+                  style={textMutedStyle}
+                  aria-label="更多操作"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <MoreVertical className="h-5 w-5" />
@@ -333,11 +249,11 @@ export function SourceCard({
                 )}
                 {onDelete && (
                   <DropdownMenuItem
+                    variant="destructive"
                     onClick={(e) => {
                       e.stopPropagation();
                       onDelete();
                     }}
-                    className="text-basalt-destructive focus:text-basalt-destructive"
                   >
                     <Trash2 className="h-4 w-4 mr-2" />
                     删除
@@ -353,15 +269,12 @@ export function SourceCard({
         {/* Middle: card number + progress bar + stats */}
         <div className="relative z-10 space-y-2">
           {cardNumber && (
-            <p
-              className={cn("text-lg font-mono tracking-[0.25em]", cs.textPrimary)}
-              style={textPrimaryStyle}
-            >
+            <p className="text-lg font-mono tracking-[0.25em]" style={textPrimaryStyle}>
               •••• {cardNumber}
             </p>
           )}
           <div
-            className={cn("h-2 rounded-full", !textScheme && cs.progressTrack)}
+            className="h-2 rounded-full"
             style={progressTrackStyle}
             role="progressbar"
             aria-valuenow={progressPercent}
@@ -370,18 +283,12 @@ export function SourceCard({
             aria-label={`${name}: ${usedCount}/${totalCount} 权益已使用`}
           >
             <div
-              className={cn(
-                "h-full rounded-full transition-all",
-                !hasCustomColor && cs.progressFill,
-              )}
+              className="h-full rounded-full transition-all"
               style={progressFillStyle}
               aria-hidden="true"
             />
           </div>
-          <p
-            className={cn("text-sm font-mono tracking-wide tabular-nums", cs.textSecondary)}
-            style={textSecondaryStyle}
-          >
+          <p className="text-sm font-mono tracking-wide tabular-nums" style={textSecondaryStyle}>
             {usedCount}/{totalCount} 已使用 · 共 {benefitCount} 项权益
           </p>
         </div>
@@ -391,23 +298,20 @@ export function SourceCard({
           <div className="flex gap-basalt-layout-lg">
             {validUntilLabel && (
               <div>
-                <p className={cn("text-[10px] uppercase", cs.textMuted)} style={textMutedStyle}>
+                <p className="text-basalt-xs uppercase" style={textMutedStyle}>
                   有效期至
                 </p>
-                <p className={cn("text-sm font-mono", cs.textSecondary)} style={textSecondaryStyle}>
+                <p className="text-sm font-mono" style={textSecondaryStyle}>
                   {validUntilLabel}
                 </p>
               </div>
             )}
             {phone && (
               <div>
-                <p className={cn("text-[10px] uppercase", cs.textMuted)} style={textMutedStyle}>
+                <p className="text-basalt-xs uppercase" style={textMutedStyle}>
                   客服电话
                 </p>
-                <div
-                  className={cn("flex items-center gap-1", cs.textSecondary)}
-                  style={textSecondaryStyle}
-                >
+                <div className="flex items-center gap-1" style={textSecondaryStyle}>
                   <Phone className="h-3.5 w-3.5" strokeWidth={1.5} />
                   <p className="text-sm font-mono">{phone}</p>
                 </div>
@@ -415,16 +319,16 @@ export function SourceCard({
             )}
             {costLabel && (
               <div>
-                <p className={cn("text-[10px] uppercase", cs.textMuted)} style={textMutedStyle}>
+                <p className="text-basalt-xs uppercase" style={textMutedStyle}>
                   维护成本
                 </p>
-                <p className={cn("text-sm font-mono", cs.textSecondary)} style={textSecondaryStyle}>
+                <p className="text-sm font-mono" style={textSecondaryStyle}>
                   {costLabel}
                 </p>
               </div>
             )}
           </div>
-          <div className={cs.textPrimary} style={textPrimaryStyle}>
+          <div style={textPrimaryStyle}>
             {cardNetwork &&
             (
               CARD_NETWORK_LOGOS as Record<

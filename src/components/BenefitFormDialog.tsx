@@ -137,7 +137,7 @@ export function BenefitFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[480px]">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>{editing ? "编辑权益" : "添加权益"}</DialogTitle>
           <DialogDescription>
@@ -192,7 +192,7 @@ export function BenefitFormDialog({
               })}
             </div>
             {getFieldError(errors, "type") && (
-              <p className="text-xs text-basalt-destructive">{getFieldError(errors, "type")}</p>
+              <p className="text-xs text-basalt-danger">{getFieldError(errors, "type")}</p>
             )}
           </div>
 

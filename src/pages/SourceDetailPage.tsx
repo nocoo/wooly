@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils";
 function CategoryIconBadge({ iconValue }: { iconValue: string }) {
   const Icon = CATEGORY_ICONS[iconValue] ?? CATEGORY_ICONS.other;
   return (
-    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-basalt-background text-basalt-muted-foreground">
+    <div className="flex h-10 w-10 items-center justify-center rounded-basalt-md bg-basalt-background text-basalt-muted-foreground">
       <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
     </div>
   );
@@ -128,15 +128,15 @@ function PointsDetailView({ pointsSourceId }: { pointsSourceId: string }) {
       {/* Header card */}
       <LayerCard>
         <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 shrink-0">
-            <Coins className="h-5 w-5 text-amber-600" strokeWidth={1.5} />
+          <div className="flex h-10 w-10 items-center justify-center rounded-basalt-md bg-basalt-warning-tint shrink-0">
+            <Coins className="h-5 w-5 text-basalt-warning" strokeWidth={1.5} />
           </div>
           <div className="flex-1 min-w-0">
             <h2 className="text-lg font-semibold text-basalt-foreground">{header.name}</h2>
             <p className="text-sm text-basalt-muted-foreground mt-1">{header.memberName} · 积分</p>
             <p className="text-2xl font-semibold text-basalt-foreground font-basalt-display tracking-tight tabular-nums mt-3">
               {header.balance.toLocaleString()}
-              <span className="text-sm font-normal text-basalt-muted-foreground ml-1.5">积分</span>
+              <span className="text-sm font-normal text-basalt-muted-foreground ml-1">积分</span>
             </p>
             {header.memo && (
               <p className="text-xs text-basalt-muted-foreground mt-2">{header.memo}</p>
@@ -193,18 +193,16 @@ function PointsDetailView({ pointsSourceId }: { pointsSourceId: string }) {
                       {row.name}
                     </p>
                     {row.affordable ? (
-                      <Badge tone="success" className="text-xs">
-                        可兑换
-                      </Badge>
+                      <Badge tone="success">可兑换</Badge>
                     ) : (
-                      <Badge className="text-xs">积分不足</Badge>
+                      <Badge>积分不足</Badge>
                     )}
                   </div>
                   <p className="text-xs text-basalt-muted-foreground mt-1">
                     所需积分：{row.cost.toLocaleString()}
                   </p>
                   {row.memo && (
-                    <p className="text-xs text-basalt-muted-foreground/80 mt-0.5">{row.memo}</p>
+                    <p className="text-xs text-basalt-muted-foreground/80 mt-1">{row.memo}</p>
                   )}
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
@@ -220,7 +218,7 @@ function PointsDetailView({ pointsSourceId }: { pointsSourceId: string }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-destructive"
+                    className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-danger"
                     onClick={() => setDeleteTarget({ id: row.id, name: row.name })}
                     aria-label="删除兑换项"
                   >
@@ -370,12 +368,12 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
                 alt={source.name}
                 width={40}
                 height={40}
-                className="rounded-lg h-10 w-10 object-contain"
+                className="rounded-basalt-md h-10 w-10 object-contain"
               />
             ) : source.icon.type === "category" ? (
               <CategoryIconBadge iconValue={source.icon.value} />
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-basalt-background text-xl">
+              <div className="flex h-10 w-10 items-center justify-center rounded-basalt-md bg-basalt-background text-xl">
                 {source.icon.value}
               </div>
             )}
@@ -384,17 +382,9 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-lg font-semibold text-basalt-foreground">{source.name}</h2>
-              {source.isExpired && (
-                <Badge tone="danger" className="text-xs">
-                  已过期
-                </Badge>
-              )}
-              {source.isExpiringSoon && !source.isExpired && (
-                <Badge tone="warning" className="text-xs">
-                  即将到期
-                </Badge>
-              )}
-              {source.archived && <Badge className="text-xs">已归档</Badge>}
+              {source.isExpired && <Badge tone="danger">已过期</Badge>}
+              {source.isExpiringSoon && !source.isExpired && <Badge tone="warning">即将到期</Badge>}
+              {source.archived && <Badge>已归档</Badge>}
             </div>
             <p className="text-sm text-basalt-muted-foreground mt-1 flex items-center gap-2">
               <span>

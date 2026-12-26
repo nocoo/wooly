@@ -138,7 +138,7 @@ export default function SettingsPage() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-destructive"
+                          className="h-8 w-8 text-basalt-muted-foreground hover:text-basalt-danger"
                           onClick={() => handleDeleteClick(member.id, member.name)}
                           aria-label="删除受益人"
                         >
@@ -212,7 +212,7 @@ export default function SettingsPage() {
 
               <Button
                 variant="outline"
-                className="text-basalt-destructive hover:text-basalt-destructive"
+                className="text-basalt-danger hover:text-basalt-danger"
                 onClick={logout}
                 icon={<LogOut className="h-4 w-4" />}
               >

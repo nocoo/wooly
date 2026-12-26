@@ -135,7 +135,7 @@ export function SourceFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] max-h-[85vh] overflow-y-auto">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>{editing ? "编辑账户" : "添加账户"}</DialogTitle>
           <DialogDescription>{editing ? "修改账户信息" : "添加一个新的权益账户"}</DialogDescription>
@@ -362,7 +362,7 @@ export function SourceFormDialog({
           {/* Color Scheme */}
           <div className="space-y-2">
             <span className="text-sm font-medium text-basalt-foreground">卡面配色</span>
-            <div className="grid grid-cols-6 gap-1.5 rounded-lg bg-basalt-muted/40 p-1.5">
+            <div className="grid grid-cols-6 gap-2 rounded-basalt-md bg-basalt-muted/40 p-2">
               {CHART_COLOR_LABELS.map((label, i) => {
                 const index = i + 1;
                 const isSelected = formInput.colorIndex === index;
@@ -373,10 +373,13 @@ export function SourceFormDialog({
                   <Button
                     key={index}
                     type="button"
+                    size="sm"
                     title={label}
+                    aria-label={label}
+                    aria-pressed={isSelected}
                     className={cn(
-                      "h-7 w-full rounded-md transition-all flex items-center justify-center p-0",
-                      isWhiteCard && !isSelected && "shadow-[inset_0_0_0_1px_rgba(0,0,0,0.12)]",
+                      "w-full",
+                      isWhiteCard && !isSelected && "ring-1 ring-inset ring-basalt-border/60",
                       isSelected && "ring-2 ring-basalt-ring ring-offset-2",
                     )}
                     style={{ background: getCardGradient(index) }}
@@ -400,9 +403,7 @@ export function SourceFormDialog({
               })}
             </div>
             {getFieldError(errors, "colorIndex") && (
-              <p className="text-xs text-basalt-destructive">
-                {getFieldError(errors, "colorIndex")}
-              </p>
+              <p className="text-xs text-basalt-danger">{getFieldError(errors, "colorIndex")}</p>
             )}
             <p className="text-xs text-basalt-muted-foreground">
               选择卡面背景颜色，不选则使用默认分类配色

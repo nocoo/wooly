@@ -20,9 +20,14 @@ export function SourceDetailSkeleton({
     <div className={cn("space-y-basalt-layout-lg", className)} data-visual-state="loading">
       {/* Header bar — back button + account card preview */}
       <div className="flex flex-col gap-3">
-        <Skeleton className="h-8 w-24 rounded-md" style={{ width: undefined }} />
         <Skeleton
-          className="aspect-[86/54] h-auto w-full max-w-md rounded-2xl"
+          variant="block"
+          className="h-8 w-24 rounded-basalt-sm"
+          style={{ width: undefined }}
+        />
+        <Skeleton
+          variant="block"
+          className="aspect-[86/54] h-auto w-full max-w-md rounded-basalt-xl"
           style={{ width: undefined }}
         />
       </div>
