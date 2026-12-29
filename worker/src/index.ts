@@ -1,8 +1,8 @@
 import type { AccessUser, Env } from "./types.js";
-import { version } from "../../package.json";
 import { errorJson } from "./errors.js";
 import { authenticate } from "./auth.js";
 import { handleGetDataset, handlePutDataset, handleResetDataset } from "./routes/dataset.js";
+import { handleLive } from "./routes/live.js";
 import { handleMe } from "./routes/me.js";
 
 const API_METHODS: Record<string, readonly string[]> = {
@@ -12,15 +12,6 @@ const API_METHODS: Record<string, readonly string[]> = {
   "/api/data": ["GET", "PUT"],
   "/api/data/reset": ["POST"],
 };
-
-async function handleLive(env: Env): Promise<Response> {
-  try {
-    await env.DB.prepare("SELECT 1").first();
-    return Response.json({ status: "ok", version, storage: "d1", database: { connected: true } });
-  } catch {
-    return Response.json({ status: "unavailable", version }, { status: 503 });
-  }
-}
 
 function handleSession(user: AccessUser): Response {
   return Response.json({ user: { email: user.email, name: user.name } });

@@ -1,6 +1,12 @@
-import { describe, it, expect, vi } from "bun:test";
+import { afterEach, describe, it, expect, vi } from "bun:test";
 import { version } from "../../package.json";
+import { handleLive } from "../src/routes/live.js";
+import type { Env } from "../src/types.js";
 import { failingDb, fetchWorker, makeEnv, mockAssets, stubDb } from "./env.js";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function request(
   method: string,
@@ -12,22 +18,74 @@ function request(
 }
 
 describe("GET /api/live", () => {
-  it("returns version and D1 connectivity without auth", async () => {
+  it("returns version, D1 connectivity, and contract headers without auth", async () => {
     const res = await fetchWorker(request("GET", "/api/live"), makeEnv({ DB: stubDb() }));
     expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
     expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex");
     expect(await res.json()).toEqual({
       status: "ok",
       version,
       storage: "d1",
       database: { connected: true },
+      checks: { db: "ok" },
     });
   });
 
-  it("returns 503 when D1 is unavailable", async () => {
+  it("returns 503 down when D1 is unavailable", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const res = await fetchWorker(request("GET", "/api/live"), makeEnv({ DB: failingDb() }));
     expect(res.status).toBe(503);
-    expect(await res.json()).toEqual({ status: "unavailable", version });
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex");
+    const text = await res.text();
+    expect(text).not.toContain("no db");
+    expect(JSON.parse(text)).toEqual({
+      status: "down",
+      version,
+      storage: "d1",
+      database: { connected: false },
+      checks: { db: "error" },
+    });
+    expect(errSpy).toHaveBeenCalledWith("live_check_db_failed", "no db");
+  });
+
+  it("returns 503 down when DB binding is missing", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const env = makeEnv({ DB: undefined as unknown as Env["DB"] });
+    const res = await handleLive(env);
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({
+      status: "down",
+      database: { connected: false },
+      checks: { db: "error" },
+    });
+    expect(errSpy).toHaveBeenCalledWith("live_check_missing_binding", "DB");
+  });
+
+  it("returns 503 down when DB probe returns unexpected row or exceeds deadline", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const badDb = {
+      prepare: () => ({ first: async () => ({ ok: 0 }) }),
+    } as unknown as Env["DB"];
+    const badRes = await handleLive(makeEnv({ DB: badDb }));
+    expect(badRes.status).toBe(503);
+    expect(errSpy).toHaveBeenCalledWith("live_check_db_failed", "unexpected_result");
+
+    const hangingDb = {
+      prepare: () => ({ first: () => new Promise(() => {}) }),
+    } as unknown as Env["DB"];
+    const timeoutRes = await handleLive(makeEnv({ DB: hangingDb }), 25);
+    expect(timeoutRes.status).toBe(503);
+    expect(await timeoutRes.json()).toMatchObject({
+      status: "down",
+      checks: { db: "error" },
+    });
+    expect(errSpy).toHaveBeenCalledWith("live_check_db_failed", "live_timeout");
   });
 });
 

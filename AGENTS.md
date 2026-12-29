@@ -18,7 +18,7 @@ Docs: [README](README.md) · [Dev](docs/08-development.md) · [Notes](docs/10-ma
 - Keep prod reset, local identity, `workers.dev`, preview URLs off; keep `wooly-db`; never deploy test configs or prod fixtures.
 - `DashboardLayout` keeps chrome mounted, keys content by `pathname`; register routes in `src/App.tsx`, `PAGE_TITLES`, `NAV_GROUPS`.
 - Keep `T extends object` on helpers; filter redemptions by `benefitId` before cycle status; apply configured timezone.
-- `main` push deploys prod ([pipeline.yml](.github/workflows/pipeline.yml)); run prod D1 migrations first, then `verify:production`.
+- `main` push deploys prod ([pipeline.yml](.github/workflows/pipeline.yml)); run prod D1 migrations first, then `verify:production`. For `/api/live` and monitoring setup, use `system1-live`.
 - Releases (`release`), manual deploys (`deploy=true`), prod D1 migrations, and resets need authorization.
 
 ## Quality Exceptions

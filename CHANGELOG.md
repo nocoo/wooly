@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.15] - 2026-12-29
+
+### Fixed
+
+- Harden `/api/live` with explicit missing-`DB` guard, `SELECT 1 AS ok`, shared 2,000 ms deadline, `503` `status: "down"` with `checks.db` and `console.error`, and `system1-live` headers (`charset=utf-8`, `no-store`, `nosniff`, `noindex`).
+
 ## [1.0.14] - 2026-12-20
 
 ### Changed

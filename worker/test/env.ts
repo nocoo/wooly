@@ -15,7 +15,7 @@ export function mockAssets(body = "spa", onFetch?: () => void): Env["ASSETS"] {
 export function stubDb(): Env["DB"] {
   return {
     prepare: () => ({
-      first: async () => ({ "1": 1 }),
+      first: async () => ({ ok: 1 }),
     }),
   } as unknown as Env["DB"];
 }
