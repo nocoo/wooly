@@ -15,11 +15,16 @@ describe("L2 Access JWT and session over real HTTP", () => {
     const worker = await createIsolatedWorker();
     const res = await fetch(`${worker.origin}/api/live`);
     expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex");
     expect(await res.json()).toEqual({
       status: "ok",
       version,
       storage: "d1",
       database: { connected: true },
+      checks: { db: "ok" },
     });
     await worker.close();
   });
