@@ -12,7 +12,7 @@
     "rollup": "4.59.0",
     "source-map-js": "1.2.2",
     "sharp": "^0.35.5",
-    "ws": "8.23.0"
+    "ws": "8.23.4"
   },
   "version": "1.0.15",
   "type": "module",
@@ -58,7 +58,7 @@
     "valibot": "1.6.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.2.0",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@cloudflare/workers-types": "5.20261217.1",
     "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
@@ -68,13 +68,13 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
-    "cf": "1.2.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "cf": "1.4.0",
     "esbuild": "0.28.2",
     "jsdom": "31.3.0",
-    "miniflare": "5.20261216.0",
+    "miniflare": "5.20261217.1",
     "tailwindcss": "4.3.5",
-    "vite": "8.4.4"
+    "vite": "8.4.6"
   },
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.0.0"
