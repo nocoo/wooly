@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -81,6 +82,8 @@ export function SourceFormDialog({
   members,
   onSubmit,
 }: SourceFormDialogProps) {
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   const update = (patch: Partial<CreateSourceInput>) => {
     onFormInputChange({ ...formInput, ...patch });
   };
@@ -135,7 +138,22 @@ export function SourceFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="lg">
+      <DialogContent
+        size="lg"
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          returnFocusRef.current =
+            active instanceof HTMLElement && active !== document.body ? active : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{editing ? "编辑账户" : "添加账户"}</DialogTitle>
           <DialogDescription>{editing ? "修改账户信息" : "添加一个新的权益账户"}</DialogDescription>
@@ -169,7 +187,7 @@ export function SourceFormDialog({
           </Select>
 
           {/* Category + Currency row */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select
               value={formInput.category}
               onValueChange={(v: string) => update({ category: v as SourceCategory })}
@@ -229,7 +247,7 @@ export function SourceFormDialog({
           {/* Cycle anchor */}
           <div className="space-y-2">
             <span className="text-sm font-medium text-basalt-foreground">周期设置 *</span>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Select value={formInput.cycleAnchor.period} onValueChange={handlePeriodChange}>
                 <SelectTrigger aria-label="周期类型">
                   <SelectValue />
@@ -242,7 +260,7 @@ export function SourceFormDialog({
                   ))}
                 </SelectContent>
               </Select>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {formInput.cycleAnchor.period !== "monthly" && (
                   <Input
                     type="number"
@@ -271,7 +289,7 @@ export function SourceFormDialog({
           </div>
 
           {/* Valid period */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="生效日期">
               <Input
                 id="source-valid-from"

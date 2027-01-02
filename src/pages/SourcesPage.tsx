@@ -84,21 +84,17 @@ export default function SourcesPage() {
         title="权益账户"
         description="管理家庭银行卡、保险会员及积分账户资产"
         actions={
-          <div className="flex items-center gap-2">
+          <>
             <MemberFilterBar
               members={filterMembers}
               selectedId={vm.selectedMember}
               onSelect={vm.setSelectedMember}
+              className="max-w-full"
             />
-            <Button
-              onClick={handleNewSource}
-              size="sm"
-              className="shrink-0"
-              icon={<Plus className="h-4 w-4" />}
-            >
+            <Button onClick={handleNewSource} size="sm" icon={<Plus className="h-4 w-4" />}>
               添加账户
             </Button>
-          </div>
+          </>
         }
       />
 
@@ -109,7 +105,7 @@ export default function SourcesPage() {
             <LayerCard.Empty title="暂无账户数据" />
           </LayerCard>
         ) : (
-          <div className="grid gap-basalt-layout md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 justify-items-stretch">
+          <div className="grid grid-cols-1 gap-basalt-layout md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 justify-items-stretch">
             {vm.sourceCards.map((card) => (
               <SourceCard
                 key={card.id}
@@ -173,7 +169,7 @@ export default function SourcesPage() {
 
       {/* ── 分布 ─────────────────────────────────────── */}
       <SectionRule title="分布" hint="额度使用率与类型分布">
-        <div className="grid gap-4 md:gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-3">
           <RadialProgressCard
             title="当期额度使用率"
             icon={Activity}
@@ -230,7 +226,7 @@ export default function SourcesPage() {
               <span>已归档 ({vm.archivedSourceCards.length})</span>
             </Button>
             {archiveOpen && (
-              <div className="mt-4 grid gap-basalt-layout md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 justify-items-stretch">
+              <div className="mt-4 grid grid-cols-1 gap-basalt-layout md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 justify-items-stretch">
                 {vm.archivedSourceCards.map((card) => (
                   <SourceCard
                     key={card.id}

@@ -35,7 +35,7 @@ export function SourceDetailSkeleton({
       {/* Stat row */}
       <div className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: variant === "points" ? 3 : 4 }).map((_, i) => (
-          <LayerCard key={i} className="space-y-3">
+          <LayerCard key={i} className="min-w-0 space-y-3">
             <Skeleton className="h-3 w-20" style={{ width: undefined }} />
             <Skeleton className="h-7 w-16" style={{ width: undefined }} />
           </LayerCard>
@@ -48,9 +48,9 @@ export function SourceDetailSkeleton({
           <Skeleton className="h-4 w-32" style={{ width: undefined }} />
           {Array.from({ length: 5 }).map((_, i) => (
             <LayerCard.Well key={i} className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Skeleton className="h-4 w-48" style={{ width: undefined }} />
-                <Skeleton className="h-7 w-16" style={{ width: undefined }} />
+              <div className="flex items-center justify-between gap-3">
+                <Skeleton className="h-4 w-32 sm:w-48" style={{ width: undefined }} />
+                <Skeleton className="h-7 w-16 shrink-0" style={{ width: undefined }} />
               </div>
               <div className="flex items-center gap-3">
                 <Skeleton className="h-2 flex-1 rounded-full" style={{ width: undefined }} />
@@ -62,7 +62,7 @@ export function SourceDetailSkeleton({
       ) : (
         <div className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <LayerCard key={i} className="space-y-3">
+            <LayerCard key={i} className="min-w-0 space-y-3">
               <Skeleton className="h-4 w-3/4" style={{ width: undefined }} />
               <Skeleton className="h-3 w-1/2" style={{ width: undefined }} />
               <Skeleton className="h-8 w-24" style={{ width: undefined }} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -71,6 +72,8 @@ export function MemberFormDialog({
   errors,
   onSubmit,
 }: MemberFormDialogProps) {
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   const update = (patch: Partial<CreateMemberInput>) => {
     onFormInputChange({ ...formInput, ...patch });
   };
@@ -82,7 +85,21 @@ export function MemberFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          returnFocusRef.current =
+            active instanceof HTMLElement && active !== document.body ? active : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{editing ? "编辑受益人" : "添加受益人"}</DialogTitle>
           <DialogDescription>{editing ? "修改受益人信息" : "添加一位家庭受益人"}</DialogDescription>

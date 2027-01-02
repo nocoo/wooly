@@ -32,7 +32,7 @@ export function RadialProgressCard({
   const percent = Math.min(100, Math.max(0, percentage));
 
   return (
-    <LayerCard className={cn("h-full flex flex-col", className)}>
+    <LayerCard className={cn("min-w-0 h-full flex flex-col", className)}>
       <LayerCard.Header>
         <div className="flex items-center gap-2">
           <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
@@ -88,7 +88,7 @@ export function RadialProgressCard({
           )}
         >
           {segments.map((seg) => (
-            <div key={seg.label} className="flex flex-col items-center gap-1">
+            <div key={seg.label} className="min-w-0 flex flex-col items-center gap-1">
               <span className="text-sm font-medium text-basalt-foreground font-basalt-display tabular-nums">
                 {seg.value}
               </span>

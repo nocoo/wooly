@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -45,6 +45,7 @@ export function RedeemDialog({
 }: RedeemDialogProps) {
   const [selectedMemberId, setSelectedMemberId] = useState(defaultMemberId);
   const [memo, setMemo] = useState("");
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const typeLabels: Record<BenefitType, string> = {
     quota: "次数型",
@@ -60,7 +61,21 @@ export function RedeemDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          returnFocusRef.current =
+            active instanceof HTMLElement && active !== document.body ? active : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>确认核销</DialogTitle>
           <DialogDescription>确认使用以下权益</DialogDescription>

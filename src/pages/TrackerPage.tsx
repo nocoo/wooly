@@ -132,8 +132,8 @@ export default function TrackerPage() {
 
       {/* ── 日志 ─────────────────────────────────────── */}
       <SectionRule title="日志" hint="最近核销流水与快捷入口">
-        <div className="grid gap-4 md:gap-6 md:grid-cols-3">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-3">
+          <div className="min-w-0 md:col-span-2">
             <RecentListCard
               title="核销日志"
               icon={ClipboardList}
@@ -149,7 +149,7 @@ export default function TrackerPage() {
                     key={r.id}
                     variant="ghost"
                     size="sm"
-                    className="text-basalt-muted-foreground"
+                    className="max-w-full shrink whitespace-normal text-left text-basalt-muted-foreground"
                     onClick={() => handleUndo(r.id, r.benefitName)}
                     icon={<Undo2 className="h-3 w-3" />}
                   >
@@ -159,7 +159,7 @@ export default function TrackerPage() {
               </div>
             )}
           </div>
-          <div className="md:col-span-1">
+          <div className="min-w-0 md:col-span-1">
             <ActionGridCard title="快捷操作" icon={Zap} actions={quickActions} />
           </div>
         </div>

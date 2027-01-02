@@ -66,9 +66,9 @@ export default function SettingsPage() {
     <div className="space-y-basalt-layout-lg" data-visual-state={visualState}>
       <PageHeader title="设置" description="管理家庭受益人、偏好设置、时区与账户登录状态" />
 
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-4">
         {/* Left nav */}
-        <nav className="lg:col-span-1">
+        <nav className="min-w-0 lg:col-span-1">
           <LayerCard className="space-y-1">
             {SECTIONS.map((section) => {
               const isActive = vm.activeSection === section.id;
@@ -92,11 +92,11 @@ export default function SettingsPage() {
         </nav>
 
         {/* Right content */}
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           {/* Members section */}
           {vm.activeSection === "members" && (
             <LayerCard className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-medium text-basalt-foreground">家庭受益人</h3>
                 <Button
                   size="sm"
@@ -114,22 +114,25 @@ export default function SettingsPage() {
               ) : (
                 <div className="space-y-2">
                   {vm.members.map((member) => (
-                    <LayerCard.Well key={member.id} className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-basalt-secondary text-xl">
+                    <LayerCard.Well
+                      key={member.id}
+                      className="flex items-center justify-between gap-3"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-basalt-secondary text-xl">
                           {member.avatar ?? "👤"}
                         </div>
-                        <div>
-                          <p className="text-sm font-medium text-basalt-foreground">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-basalt-foreground">
                             {member.name}
                           </p>
-                          <p className="text-xs text-basalt-muted-foreground">
+                          <p className="truncate text-xs text-basalt-muted-foreground">
                             {member.relationshipLabel}
                             {member.sourceCount > 0 && ` · ${member.sourceCount} 个账户`}
                           </p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1">
+                      <div className="flex shrink-0 items-center gap-1">
                         <Button
                           variant="ghost"
                           size="icon-sm"
@@ -162,8 +165,8 @@ export default function SettingsPage() {
               <h3 className="text-base font-medium text-basalt-foreground">偏好设置</h3>
 
               <LayerCard.Well>
-                <div className="flex items-center justify-between">
-                  <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-basalt-foreground">主题</p>
                     <p className="text-xs text-basalt-muted-foreground">切换浅色、深色或跟随系统</p>
                   </div>
@@ -194,15 +197,17 @@ export default function SettingsPage() {
               <LayerCard.Well className="space-y-3">
                 {user ? (
                   <>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-basalt-secondary text-base font-semibold text-basalt-foreground">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-basalt-secondary text-base font-semibold text-basalt-foreground">
                         {user.name?.[0]?.toUpperCase() ?? user.email?.[0]?.toUpperCase() ?? "U"}
                       </div>
-                      <div>
-                        <p className="text-sm font-medium text-basalt-foreground">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-basalt-foreground">
                           {user.name || "未知用户"}
                         </p>
-                        <p className="text-xs text-basalt-muted-foreground">{user.email || ""}</p>
+                        <p className="truncate text-xs text-basalt-muted-foreground">
+                          {user.email || ""}
+                        </p>
                       </div>
                     </div>
                     <p className="text-xs text-basalt-muted-foreground">

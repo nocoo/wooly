@@ -188,7 +188,7 @@ function PointsDetailView({ pointsSourceId }: { pointsSourceId: string }) {
                 )}
               >
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-medium text-basalt-foreground truncate">
                       {row.name}
                     </p>
@@ -338,7 +338,7 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
         title={source.name}
         description={`${source.memberName} · ${source.categoryLabel} · ${source.currency} · 当期已使用 ${source.overallUsagePercent}%`}
         actions={
-          <div className="flex items-center gap-2">
+          <>
             <Button
               variant="outline"
               size="sm"
@@ -354,7 +354,7 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
             >
               添加权益
             </Button>
-          </div>
+          </>
         }
       />
 
@@ -386,7 +386,7 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
               {source.isExpiringSoon && !source.isExpired && <Badge tone="warning">即将到期</Badge>}
               {source.archived && <Badge>已归档</Badge>}
             </div>
-            <p className="text-sm text-basalt-muted-foreground mt-1 flex items-center gap-2">
+            <p className="text-sm text-basalt-muted-foreground mt-1 flex flex-wrap items-center gap-2">
               <span>
                 {source.memberName} · {source.categoryLabel} · {source.currency}
               </span>
@@ -457,8 +457,8 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
 
       {/* Row 3: Benefits list + Member usage (2:1) */}
       <SectionRule title="权益明细" hint="各权益使用进度与家庭核销频次">
-        <div className="grid gap-4 md:gap-6 md:grid-cols-3">
-          <div className="md:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-3">
+          <div className="min-w-0 md:col-span-2 space-y-4">
             {vm.benefitRows.length === 0 ? (
               <LayerCard>
                 <LayerCard.Empty title="暂无权益" />
@@ -497,7 +497,7 @@ function RegularSourceDetailView({ sourceId }: { sourceId: string }) {
             )}
           </div>
 
-          <div className="md:col-span-1">
+          <div className="min-w-0 md:col-span-1">
             <ItemListCard
               title="受益人使用统计"
               icon={Users}

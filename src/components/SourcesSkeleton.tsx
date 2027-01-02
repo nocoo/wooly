@@ -23,7 +23,7 @@ export function SourcesSkeleton() {
       </div>
 
       {/* Row 2: source cards (banking-card aspect 86:54) */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center">
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton
             key={i}
@@ -37,7 +37,7 @@ export function SourcesSkeleton() {
       {/* Row 3: stats grid (3 cards) */}
       <div className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <LayerCard key={i} className="space-y-3">
+          <LayerCard key={i} className="min-w-0 space-y-3">
             <Skeleton className="h-3 w-20" style={{ width: undefined }} />
             <Skeleton className="h-7 w-16" style={{ width: undefined }} />
           </LayerCard>
@@ -45,8 +45,8 @@ export function SourcesSkeleton() {
       </div>
 
       {/* Row 4: 3 widgets (radial + bar + list) */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <LayerCard className="flex flex-col items-center gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <LayerCard className="min-w-0 flex flex-col items-center gap-4">
           <Skeleton className="h-4 w-20 self-start" style={{ width: undefined }} />
           <Skeleton className="h-28 w-28 rounded-full" style={{ width: undefined }} />
           <div className="grid grid-cols-2 gap-4 w-full">
@@ -58,11 +58,11 @@ export function SourcesSkeleton() {
             ))}
           </div>
         </LayerCard>
-        <LayerCard className="space-y-4">
+        <LayerCard className="min-w-0 space-y-4">
           <Skeleton className="h-4 w-24" style={{ width: undefined }} />
           <Skeleton variant="block" height={180} className="w-full rounded-basalt-widget" />
         </LayerCard>
-        <LayerCard className="space-y-4">
+        <LayerCard className="min-w-0 space-y-4">
           <Skeleton className="h-4 w-20" style={{ width: undefined }} />
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="flex items-center justify-between">

@@ -14,7 +14,7 @@ export function AppShellRoute() {
 
   if (error || !user) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-basalt-background p-4 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-basalt-background p-4 text-center">
         <p className="text-lg font-medium text-basalt-foreground">未登录或会话已过期</p>
         <p className="mt-1 text-sm text-basalt-muted-foreground">
           请通过 Cloudflare Access 验证身份以访问控制台

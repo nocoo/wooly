@@ -32,7 +32,7 @@ export function RecentListCard({
   className,
 }: RecentListCardProps) {
   return (
-    <LayerCard className={cn("h-full flex flex-col", className)}>
+    <LayerCard className={cn("min-w-0 h-full flex flex-col", className)}>
       <LayerCard.Header>
         <div className="flex items-center gap-2">
           <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />

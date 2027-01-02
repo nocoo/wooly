@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -57,6 +58,8 @@ export function BenefitFormDialog({
   errors,
   onSubmit,
 }: BenefitFormDialogProps) {
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   const update = (patch: Partial<CreateBenefitInput>) => {
     onFormInputChange({ ...formInput, ...patch });
   };
@@ -138,7 +141,22 @@ export function BenefitFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="lg">
+      <DialogContent
+        size="lg"
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          returnFocusRef.current =
+            active instanceof HTMLElement && active !== document.body ? active : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{editing ? "编辑权益" : "添加权益"}</DialogTitle>
           <DialogDescription>
@@ -255,7 +273,7 @@ export function BenefitFormDialog({
             </div>
 
             {hasCycleOverride && cycleAnchor && (
-              <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
                 <Select value={cycleAnchor.period} onValueChange={handleCyclePeriodChange}>
                   <SelectTrigger aria-label="自定义周期类型">
                     <SelectValue />
@@ -268,7 +286,7 @@ export function BenefitFormDialog({
                     ))}
                   </SelectContent>
                 </Select>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {cycleAnchor.period !== "monthly" && (
                     <Input
                       type="number"

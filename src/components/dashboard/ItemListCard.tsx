@@ -29,7 +29,7 @@ export function ItemListCard({
   className,
 }: ItemListCardProps) {
   return (
-    <LayerCard className={cn("h-full flex flex-col", className)}>
+    <LayerCard className={cn("min-w-0 h-full flex flex-col", className)}>
       <LayerCard.Header>
         <div className="flex items-center gap-2">
           <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
@@ -42,9 +42,11 @@ export function ItemListCard({
             <p className="text-sm text-basalt-muted-foreground text-center py-4">{emptyText}</p>
           ) : (
             items.map((item) => (
-              <div key={item.id} className="flex items-center justify-between">
-                <span className="text-sm text-basalt-foreground">{item.label}</span>
-                <div className="text-right">
+              <div key={item.id} className="flex items-center justify-between gap-3">
+                <span className="min-w-0 flex-1 truncate text-sm text-basalt-foreground">
+                  {item.label}
+                </span>
+                <div className="shrink-0 text-right">
                   <span
                     className={cn(
                       "text-sm font-medium text-basalt-foreground font-basalt-display",

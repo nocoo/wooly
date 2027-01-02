@@ -83,7 +83,8 @@ describe("formatCycleLabel", () => {
 
 describe("formatDateRange", () => {
   it("formats a date range", () => {
-    expect(formatDateRange("2026-01-25", "2026-02-25")).toBe("01/25 – 02/25");
+    const currentYear = new Date().getFullYear();
+    expect(formatDateRange(`${currentYear}-01-25`, `${currentYear}-02-25`)).toBe("01/25 – 02/25");
   });
 
   it("formats a cross-year date range", () => {

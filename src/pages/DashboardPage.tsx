@@ -102,8 +102,8 @@ export default function DashboardPage() {
 
       {/* ── 关注 ─────────────────────────────────────── */}
       <SectionRule title="关注" hint="临期权益预警与总体使用进度">
-        <div className="grid gap-4 md:gap-6 md:grid-cols-3">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-3">
+          <div className="min-w-0 md:col-span-2">
             <RecentListCard
               title="即将过期提醒"
               icon={AlertTriangle}
@@ -111,7 +111,7 @@ export default function DashboardPage() {
               emptyText="暂无过期提醒"
             />
           </div>
-          <div className="md:col-span-1">
+          <div className="min-w-0 md:col-span-1">
             <RadialProgressCard
               title="总体使用率"
               icon={TrendingUp}
@@ -129,8 +129,8 @@ export default function DashboardPage() {
 
       {/* ── 分析 ─────────────────────────────────────── */}
       <SectionRule title="分析" hint="按月核销趋势与热门账户排名">
-        <div className="grid gap-4 md:gap-6 md:grid-cols-3">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-3">
+          <div className="min-w-0 md:col-span-2">
             <BarChartCard
               title="月度核销趋势"
               icon={BarChart3}
@@ -139,7 +139,7 @@ export default function DashboardPage() {
               data={trendData}
             />
           </div>
-          <div className="md:col-span-1">
+          <div className="min-w-0 md:col-span-1">
             <ItemListCard
               title="热门账户"
               icon={Star}

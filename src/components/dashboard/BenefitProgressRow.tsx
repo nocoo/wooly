@@ -60,8 +60,8 @@ export function BenefitProgressRow({
   return (
     <LayerCard.Well>
       {/* Header row: name + badge + actions */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-basalt-foreground truncate">{name}</span>
           {shared && (
             <Badge tone="info" className="shrink-0">
@@ -125,15 +125,15 @@ export function BenefitProgressRow({
       </div>
 
       {/* Footer info: cycle, memo, expiry warning */}
-      <div className="mt-3 flex items-center justify-between text-xs text-basalt-muted-foreground">
-        <div className="flex items-center gap-3">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-basalt-muted-foreground">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           {cycleLabel && (
             <span className="flex items-center gap-1">
               <RefreshCw className="h-3 w-3" strokeWidth={1.5} />
               {cycleLabel}
             </span>
           )}
-          {memo && <span className="truncate max-w-52">{memo}</span>}
+          {memo && <span className="truncate max-w-full sm:max-w-52">{memo}</span>}
         </div>
         {isExpiringSoon && expiryWarning && (
           <span className="text-basalt-warning font-medium shrink-0">{expiryWarning}</span>
