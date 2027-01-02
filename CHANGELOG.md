@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.16] - 2027-01-02
+
+### Changed
+- Upgrade @nocoo/basalt to ^3.10.5 and polish mobile Safari shell (#807)
+- Bump @vitejs/plugin-react from 6.3.1 to 6.4.0 (#795)
+- Bump cf from 1.2.0 to 1.4.0 (#794)
+- Bump vite from 8.4.4 to 8.4.6 (#793)
+- Bump miniflare from 5.20261216.0 to 5.20261217.1 (#792)
+- Bump @cloudflare/vite-plugin from 2.2.0 to 2.2.3 (#791)
+- Bump ws from 8.23.0 to 8.23.4 (#804)
+
 ## [1.0.15] - 2026-12-29
 
 ### Fixed
