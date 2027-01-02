@@ -38,7 +38,7 @@ export function PointsSourceCard({
   return (
     <LayerCard
       padding="lg"
-      className={cn(onClick && "cursor-pointer", className)}
+      className={cn("min-w-0", onClick && "cursor-pointer", className)}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -65,7 +65,7 @@ export function PointsSourceCard({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="shrink-0 text-basalt-muted-foreground hover:text-basalt-foreground"
+                className="text-basalt-muted-foreground hover:text-basalt-foreground"
                 aria-label="更多操作"
                 onClick={(e) => e.stopPropagation()}
               >

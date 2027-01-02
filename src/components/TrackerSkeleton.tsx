@@ -11,7 +11,7 @@ export function TrackerSkeleton() {
       {/* Row 1: 3 stat cards */}
       <div className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <LayerCard key={i} className="space-y-3">
+          <LayerCard key={i} className="min-w-0 space-y-3">
             <Skeleton className="h-3 w-20" style={{ width: undefined }} />
             <Skeleton className="h-7 w-16" style={{ width: undefined }} />
           </LayerCard>
@@ -19,8 +19,8 @@ export function TrackerSkeleton() {
       </div>
 
       {/* Row 2: 2:1 split (log + quick actions) */}
-      <div className="grid gap-4 md:gap-6 md:grid-cols-3">
-        <LayerCard className="md:col-span-2 space-y-4">
+      <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-3">
+        <LayerCard className="min-w-0 md:col-span-2 space-y-4">
           <Skeleton className="h-4 w-24" style={{ width: undefined }} />
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3">
@@ -32,11 +32,11 @@ export function TrackerSkeleton() {
             </div>
           ))}
         </LayerCard>
-        <LayerCard className="md:col-span-1 space-y-4">
+        <LayerCard className="min-w-0 md:col-span-1 space-y-4">
           <Skeleton className="h-4 w-20" style={{ width: undefined }} />
           <div className="grid grid-cols-2 gap-3">
             {Array.from({ length: 4 }).map((_, i) => (
-              <LayerCard.Well key={i} className="flex flex-col items-center gap-2">
+              <LayerCard.Well key={i} className="min-w-0 flex flex-col items-center gap-2">
                 <Skeleton variant="block" className="h-9 w-9" style={{ width: undefined }} />
                 <Skeleton className="h-3 w-12" style={{ width: undefined }} />
               </LayerCard.Well>
@@ -51,7 +51,7 @@ export function TrackerSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <LayerCard.Well key={i} className="space-y-3">
             <div className="flex items-center justify-between gap-3">
-              <Skeleton className="h-4 w-48" style={{ width: undefined }} />
+              <Skeleton className="h-4 w-32 sm:w-48" style={{ width: undefined }} />
               <Skeleton className="h-8 w-16 shrink-0" style={{ width: undefined }} />
             </div>
             <div className="flex items-center gap-3">

@@ -70,6 +70,7 @@ function isActive(pathname: string, path: string): boolean {
 interface SidebarProps {
   ariaLabel: string;
   variant?: "desktop" | "mobile";
+  className?: string;
   onNavigate?: () => void;
   onDismiss?: () => void;
 }
@@ -132,7 +133,7 @@ function WoolySidebarBody({
       </SidebarHeader>
       <SidebarNav>
         <SidebarSearch
-          registerShortcut
+          registerShortcut={variant !== "mobile"}
           shortcut="⌘K"
           onClick={(event) => {
             event.preventDefault();
@@ -200,12 +201,13 @@ function WoolySidebarBody({
 export function AppSidebar({
   ariaLabel,
   variant = "desktop",
+  className,
   onNavigate,
   onDismiss,
 }: SidebarProps) {
   return (
     <TooltipProvider delayDuration={0}>
-      <BasaltSidebar aria-label={ariaLabel} resizable={false}>
+      <BasaltSidebar aria-label={ariaLabel} resizable={false} className={className}>
         <WoolySidebarBody
           variant={variant}
           {...(onNavigate ? { onNavigate } : {})}

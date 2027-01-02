@@ -25,7 +25,7 @@ export function ActionGridCard({
   className,
 }: ActionGridCardProps) {
   return (
-    <LayerCard className={cn("h-full flex flex-col", className)}>
+    <LayerCard className={cn("min-w-0 h-full flex flex-col", className)}>
       <LayerCard.Header>
         <div className="flex items-center gap-2">
           <HeaderIcon className="h-4 w-4 text-basalt-muted-foreground" strokeWidth={1.5} />
@@ -33,14 +33,14 @@ export function ActionGridCard({
         </div>
       </LayerCard.Header>
       <LayerCard.Body className="flex-1 flex flex-col">
-        <div className="flex-1 grid grid-cols-2 gap-2">
+        <div className="min-w-0 flex-1 grid grid-cols-2 gap-2">
           {actions.map((action) => (
             <Button
               key={action.label}
               variant="outline"
               size="tile"
               onClick={action.onClick}
-              className="min-h-20"
+              className="min-h-20 min-w-0"
             >
               <div
                 className={cn(

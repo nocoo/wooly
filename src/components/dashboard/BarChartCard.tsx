@@ -59,7 +59,7 @@ export function BarChartCard({
   }));
 
   return (
-    <LayerCard className={cn("h-full flex flex-col", className)}>
+    <LayerCard className={cn("min-w-0 h-full flex flex-col", className)}>
       <LayerCard.Header>
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export function BarChartCard({
         </div>
       </LayerCard.Header>
       <LayerCard.Body className="flex-1 flex flex-col min-h-52">
-        <div className="w-full flex-1">
+        <div className="min-w-0 w-full flex-1">
           <ChartFrame
             ariaLabel={`${title} bar chart`}
             className="h-full w-full"

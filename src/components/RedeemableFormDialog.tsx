@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -36,6 +37,8 @@ export function RedeemableFormDialog({
   errors,
   onSubmit,
 }: RedeemableFormDialogProps) {
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   const update = (patch: Partial<CreateRedeemableInput>) => {
     onFormInputChange({ ...formInput, ...patch });
   };
@@ -47,7 +50,21 @@ export function RedeemableFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          returnFocusRef.current =
+            active instanceof HTMLElement && active !== document.body ? active : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef.current;
+          returnFocusRef.current = null;
+          if (target?.isConnected) {
+            event.preventDefault();
+            target.focus();
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{editing ? "编辑可兑换项" : "新增可兑换项"}</DialogTitle>
           <DialogDescription>

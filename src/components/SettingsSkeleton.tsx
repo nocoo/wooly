@@ -7,9 +7,9 @@ import { LayerCard } from "@nocoo/basalt";
  */
 export function SettingsSkeleton() {
   return (
-    <div className="grid gap-4 md:gap-6 lg:grid-cols-4" data-visual-state="loading">
+    <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-4" data-visual-state="loading">
       {/* Left nav */}
-      <nav className="lg:col-span-1">
+      <nav className="min-w-0 lg:col-span-1">
         <LayerCard className="space-y-1">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex items-center gap-2 rounded-basalt-widget px-3 py-2">
@@ -21,7 +21,7 @@ export function SettingsSkeleton() {
       </nav>
 
       {/* Right content panel */}
-      <div className="lg:col-span-3">
+      <div className="min-w-0 lg:col-span-3">
         <LayerCard className="space-y-4">
           <div className="flex items-center justify-between">
             <Skeleton className="h-4 w-24" style={{ width: undefined }} />

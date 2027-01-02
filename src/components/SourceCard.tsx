@@ -128,7 +128,7 @@ export function SourceCard({
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- role="button" + tabIndex + onKeyDown provide equivalent keyboard/AT semantics; switching to a native button element breaks the card gradient/aspect layout
     <div
       className={cn(
-        "aspect-[86/54] w-full rounded-basalt-xl p-basalt-card relative overflow-hidden flex flex-col",
+        "aspect-[86/54] w-full min-w-0 rounded-basalt-xl p-basalt-card relative overflow-hidden flex flex-col",
         // White cards need a soft ring to keep their boundary visible on the
         // L1 page background (which is also near-white in light mode).
         isWhiteCard && "ring-1 ring-inset ring-basalt-border/60 shadow-basalt-card",
@@ -207,7 +207,6 @@ export function SourceCard({
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="shrink-0"
                   style={textMutedStyle}
                   aria-label="更多操作"
                   onClick={(e) => e.stopPropagation()}
@@ -294,8 +293,8 @@ export function SourceCard({
         </div>
 
         {/* Bottom row: validity + phone + category icon */}
-        <div className="flex items-end justify-between relative z-10">
-          <div className="flex gap-basalt-layout-lg">
+        <div className="flex items-end justify-between gap-2 relative z-10">
+          <div className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 sm:gap-basalt-layout-lg">
             {validUntilLabel && (
               <div>
                 <p className="text-basalt-xs uppercase" style={textMutedStyle}>
@@ -328,7 +327,7 @@ export function SourceCard({
               </div>
             )}
           </div>
-          <div style={textPrimaryStyle}>
+          <div className="shrink-0" style={textPrimaryStyle}>
             {cardNetwork &&
             (
               CARD_NETWORK_LOGOS as Record<
